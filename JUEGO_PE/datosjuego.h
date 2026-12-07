@@ -13,6 +13,7 @@
 #define ALTO 720
 
 typedef enum {
+    PANTALLA_PRESENTACION,
     PANTALLA_MENU,
     PANTALLA_JUEGO,
     PANTALLA_FIN
@@ -28,12 +29,16 @@ typedef struct {
     Modo modo;
     int dificultad;             /* 0 facil, 1 intermedio, 2 dificil */
     bool eligiendoDificultad;   /* false = elige modo, true = elige dificultad */
+    int ecosistema;
 } Juego;
 
 /* Texturas cargadas una sola vez al inicio (despues de InitWindow) */
 typedef struct {
+    Texture2D portada;
     Texture2D fondoMenu;
-    
+    Texture2D sabana;
+    Texture2D mar;
+    Texture2D antartida;
 } Recursos;
 
 #endif

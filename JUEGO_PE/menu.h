@@ -61,6 +61,12 @@ void dibujarMenu(Juego *juego, const Recursos *recursos)
         for (int i = 0; i < 3; i++) {
             if (boton((Rectangle){ ANCHO / 2 - 150, yBotones + i * 100, 300, 70 }, nombresDificultad[i])) {
                 juego->dificultad = i;
+
+                if (juego->modo == MODO_ECOSISTEMAS && i == 0) 
+                {
+                    juego->ecosistema = GetRandomValue(0, 2);
+                }
+
                 juego->eligiendoDificultad = false;
                 juego->pantalla = PANTALLA_JUEGO;
                 return;
