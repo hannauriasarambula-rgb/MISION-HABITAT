@@ -38,13 +38,26 @@ typedef enum {
     ANIMAL_ELEFANTE,
     ANIMAL_HIPOPOTAMO,
     ANIMAL_LEON,
-    ANIMAL_JIRAFA
+    ANIMAL_JIRAFA,
+    ANIMAL_HIENA,
+    ANIMAL_SURICATA,
+    ANIMAL_RINOCERONTE,
+    ANIMAL_CEBRA,
+    ANIMAL_BUFALO_AF,
+    ANIMAL_NU,
+    ANIMAL_GUEPARDO,
+    ANIMAL_FACOQUERO,
+    ANIMAL_CHACAL,
+    ANIMAL_IMPALA,
+    ANIMAL_AVESTRUZ,
+    ANIMAL_AVE_SEC
 } AnimalSabana;
 
 typedef struct {
     int id;
     Habitat habitat;
 } AnimalInfo;
+
 typedef struct {
     Pantalla pantalla;
     Modo modo;
@@ -71,6 +84,18 @@ typedef struct {
     Texture2D elefante;
     Texture2D hipopotamo;
     Texture2D jirafa;
+    Texture2D suricata;
+    Texture2D rinoceronte;
+    Texture2D cebra;
+    Texture2D bufalo_af;
+    Texture2D hyena;
+    Texture2D nu;
+    Texture2D guepardo;
+    Texture2D facoquero;
+    Texture2D chacal;
+    Texture2D impala;
+    Texture2D avestruz;
+    Texture2D ave_sec;
 } Recursos;
 
 #endif
