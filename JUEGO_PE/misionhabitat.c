@@ -20,12 +20,20 @@ int main(void)
     recursos.sabana = LoadTexture("imagenesjuego/sabana_convertida.png");
     recursos.mar = LoadTexture("imagenesjuego/mar.png");
     recursos.antartida = LoadTexture("imagenesjuego/antartida.png");
+    recursos.bosque = LoadTexture("imagenesjuego/bosque.png");
+    recursos.desierto = LoadTexture("imagenesjuego/desierto.png");
+    recursos.selva = LoadTexture("imagenesjuego/selva.png");
+    recursos.cañon = LoadTexture("imagenesjuego/cañon.png");
 
     SetTextureFilter(recursos.portada, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.fondoMenu, TEXTURE_FILTER_BILINEAR);   /* escalado suave */
     SetTextureFilter(recursos.sabana, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.mar, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.antartida, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.bosque, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.desierto, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.selva, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.cañon, TEXTURE_FILTER_BILINEAR);
 
     Juego juego = { 0 };
     juego.pantalla = PANTALLA_PRESENTACION;
@@ -80,27 +88,82 @@ int main(void)
                 break;
            case PANTALLA_JUEGO:
 
-    if (juego.modo == MODO_ECOSISTEMAS && juego.dificultad == 0) {
+if (juego.modo == MODO_ECOSISTEMAS && (juego.dificultad == 0 || juego.dificultad == 1 || juego.dificultad == 2))
+  {
 
         Texture2D imagen;
 
-        switch (juego.ecosistema) {
+      if (juego.dificultad == 0) 
+      {
+
+            switch (juego.ecosistema) 
+            {
+                case 0:
+                    imagen = recursos.sabana;
+                    break;
+
+                case 1:
+                    imagen = recursos.mar;
+                    break;
+
+                case 2:
+                    imagen = recursos.antartida;
+                    break;
+
+                default:
+                    imagen = recursos.sabana;
+                    break;
+            }
+
+        }
+        else 
+        if (juego.dificultad == 1) 
+        {
+
+            switch (juego.ecosistema) 
+            {
+                case 0:
+                    imagen = recursos.bosque;
+                    break;
+
+                case 1:
+                    imagen = recursos.desierto;
+                    break;
+
+                case 2:
+                    imagen = recursos.selva;
+                    break;
+
+                default:
+                    imagen = recursos.bosque;
+                    break;
+            }
+
+        }
+        else 
+        if (juego.dificultad == 2) 
+        {
+
+        switch (juego.ecosistema) 
+        {
             case 0:
                 imagen = recursos.sabana;
                 break;
 
             case 1:
-                imagen = recursos.mar;
+                imagen = recursos.selva;
                 break;
 
             case 2:
-                imagen = recursos.antartida;
+                imagen = recursos.cañon;
                 break;
 
             default:
                 imagen = recursos.sabana;
                 break;
         }
+
+}
 
         if (imagen.id != 0) {
             Rectangle origen = {
@@ -147,6 +210,10 @@ int main(void)
     UnloadTexture(recursos.sabana);
     UnloadTexture(recursos.mar);
     UnloadTexture(recursos.antartida);
+    UnloadTexture(recursos.bosque);
+    UnloadTexture(recursos.desierto);
+    UnloadTexture(recursos.selva);
+    UnloadTexture(recursos.cañon);
     CloseWindow();
     return 0;
 }

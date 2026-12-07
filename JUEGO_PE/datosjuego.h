@@ -39,6 +39,10 @@ typedef struct {
     Texture2D sabana;
     Texture2D mar;
     Texture2D antartida;
+    Texture2D bosque;
+    Texture2D desierto;
+    Texture2D selva;
+    Texture2D cañon;
 } Recursos;
 
 #endif

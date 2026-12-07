@@ -59,18 +59,22 @@ void dibujarMenu(Juego *juego, const Recursos *recursos)
         textoCentrado("Elige la dificultad", 250, 30, WHITE);
 
         for (int i = 0; i < 3; i++) {
-            if (boton((Rectangle){ ANCHO / 2 - 150, yBotones + i * 100, 300, 70 }, nombresDificultad[i])) {
+            if (boton((Rectangle){ ANCHO / 2 - 150, yBotones + i * 100, 300, 70 }, nombresDificultad[i])) 
+            {
                 juego->dificultad = i;
 
-                if (juego->modo == MODO_ECOSISTEMAS && i == 0) 
+                if (juego->modo == MODO_ECOSISTEMAS) 
                 {
-                    juego->ecosistema = GetRandomValue(0, 2);
+                    if (i == 0 || i == 1 || i == 2) 
+                    {
+                        juego->ecosistema = GetRandomValue(0, 2);
+                    }
                 }
 
                 juego->eligiendoDificultad = false;
                 juego->pantalla = PANTALLA_JUEGO;
                 return;
-            }
+                }
         }
         if (boton((Rectangle){ ANCHO / 2 - 100, 630, 200, 50 }, "Volver")) {
             juego->eligiendoDificultad = false;
