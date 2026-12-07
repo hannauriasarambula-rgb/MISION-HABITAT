@@ -71,6 +71,7 @@ void dibujarMenu(Juego *juego, const Recursos *recursos)
                     }
                 }
 
+                juego->rondaPreparada = false;
                 juego->eligiendoDificultad = false;
                 juego->pantalla = PANTALLA_JUEGO;
                 return;
