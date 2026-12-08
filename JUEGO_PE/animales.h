@@ -22,11 +22,15 @@ void prepararRonda(Juego *juego);
 // OBTENER TEXTURA
 Texture2D obtenerTexturaAnimal(int id, const Recursos *recursos);
 
+// OBTENER NOMBRES
+const char *nombre_animal(int id);
+
 // DIBUJAR ANIMALES
 void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos);
 
 void actualizarDragAndDrop(Juego *juego, const Recursos *recursos);
 
 void prepararOrdenEcosistemas(Juego *juego);
+
 
 #endif

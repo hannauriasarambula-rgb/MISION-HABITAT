@@ -748,6 +748,252 @@ Texture2D obtenerTexturaAnimal(int id, const Recursos *recursos)
     }
 }
 
+// OBTENER EL NOMBRE DE CADA ANIMAL
+const char *nombre_animal(int id)
+{
+    switch (id)
+    {
+    case ANIMAL_ELEFANTE:
+        return "Elefante";
+    case ANIMAL_HIPOPOTAMO:
+        return "Hipopotamo";
+    case ANIMAL_LEON:
+        return "Leon";
+    case ANIMAL_JIRAFA:
+        return "Jirafa";
+    case ANIMAL_HIENA:
+        return "Hiena";
+    case ANIMAL_SURICATA:
+        return "Suricata";
+    case ANIMAL_RINOCERONTE:
+        return "Rinoceronte";
+    case ANIMAL_CEBRA:
+        return "Cebra";
+    case ANIMAL_BUFALO_AF:
+        return "Bufalo africano";
+    case ANIMAL_NU:
+        return "Nu";
+    case ANIMAL_GUEPARDO:
+        return "Guepardo";
+    case ANIMAL_FACOQUERO:
+        return "Facoquero";
+    case ANIMAL_CHACAL:
+        return "Chacal";
+    case ANIMAL_IMPALA:
+        return "Impala";
+    case ANIMAL_AVESTRUZ:
+        return "Avestruz";
+    case ANIMAL_AVE_SEC:
+        return "Ave secretaria";
+
+    case ANIMAL_CANGREJO:
+        return "Cangrejo";
+    case ANIMAL_COCODRILO:
+        return "Cocodrilo";
+    case ANIMAL_DELFIN:
+        return "Delfin";
+    case ANIMAL_ESTRELLAMAR:
+        return "Estrella de mar";
+    case ANIMAL_FOCA:
+        return "Foca";
+    case ANIMAL_MEDUSA:
+        return "Medusa";
+    case ANIMAL_MORSA:
+        return "Morsa";
+    case ANIMAL_PULPO:
+        return "Pulpo";
+    case ANIMAL_SEAHORSE:
+        return "Caballito de mar";
+    case ANIMAL_TORTUGA:
+        return "Tortuga marina";
+    case ANIMAL_TIBURON:
+        return "Tiburon";
+    case ANIMAL_BALLENA:
+        return "Ballena";
+
+    case ANIMAL_CAIMAN:
+        return "Caiman";
+    case ANIMAL_AXOLOTL:
+        return "Ajolote";
+    case ANIMAL_CAPIBARA:
+        return "Capibara";
+    case ANIMAL_NUTRIA:
+        return "Nutria";
+    case ANIMAL_CASTOR:
+        return "Castor";
+    case ANIMAL_RANA:
+        return "Rana";
+    case ANIMAL_PIRANA:
+        return "Pirana";
+    case ANIMAL_PEZGATO:
+        return "Pez gato";
+    case ANIMAL_DELFINROSA:
+        return "Delfin rosado";
+    case ANIMAL_ORMITORRINCO:
+        return "Ornitorrinco";
+    case ANIMAL_PEZDISCO:
+        return "Pez disco";
+    case ANIMAL_PEZBETTA:
+        return "Pez betta";
+
+    case ANIMAL_VACA:
+        return "Vaca";
+    case ANIMAL_SPIRIT:
+        return "Caballo";
+    case ANIMAL_RATON:
+        return "Raton";
+    case ANIMAL_PERRO:
+        return "Perro";
+    case ANIMAL_PAVO:
+        return "Pavo";
+    case ANIMAL_PATO:
+        return "Pato";
+    case ANIMAL_OVEJA:
+        return "Oveja";
+    case ANIMAL_HALCON:
+        return "Halcon";
+    case ANIMAL_GATO:
+        return "Gato";
+    case ANIMAL_GANSO:
+        return "Ganso";
+    case ANIMAL_GANINA:
+        return "Gallina";
+    case ANIMAL_GALLO:
+        return "Gallo";
+    case ANIMAL_CONEJO:
+        return "Conejo";
+    case ANIMAL_CERDO:
+        return "Cerdo";
+    case ANIMAL_CABRA:
+        return "Cabra";
+    case ANIMAL_BURRO:
+        return "Burro";
+
+    case ANIMAL_ZORROROJO:
+        return "Zorro rojo";
+    case ANIMAL_UROGALLO:
+        return "Urogallo";
+    case ANIMAL_TEJON:
+        return "Tejon";
+    case ANIMAL_PAJCARPINTERO:
+        return "Pajaro carpintero";
+    case ANIMAL_OSOPARDO:
+        return "Oso pardo";
+    case ANIMAL_LOBOGRIS:
+        return "Lobo gris";
+    case ANIMAL_LIRONCARETO:
+        return "Liron careto";
+    case ANIMAL_LINCEBOREAL:
+        return "Lince boreal";
+    case ANIMAL_JABALI:
+        return "Jabali";
+    case ANIMAL_CABRAMONTES:
+        return "Cabra montes";
+    case ANIMAL_BUHO:
+        return "Buho";
+    case ANIMAL_BAMBI:
+        return "Venado";
+    case ANIMAL_AZORCOMUN:
+        return "Azor comun";
+    case ANIMAL_ARDILLA:
+        return "Ardilla";
+    case ANIMAL_ALCE:
+        return "Alce";
+    case ANIMAL_AGUILAIMPERIAL:
+        return "Aguila imperial";
+
+    case ANIMAL_TUCAN:
+        return "Tucan";
+    case ANIMAL_TAPIR:
+        return "Tapir";
+    case ANIMAL_PEREZOSO:
+        return "Perezoso";
+    case ANIMAL_OSELOTE:
+        return "Ocelote";
+    case ANIMAL_OKAPI:
+        return "Okapi";
+    case ANIMAL_MONOARANA:
+        return "Mono arana";
+    case ANIMAL_MARIPOSAMORFOAZUL:
+        return "Mariposa morfo azul";
+    case ANIMAL_MANTIS:
+        return "Mantis";
+    case ANIMAL_LORO:
+        return "Loro";
+    case ANIMAL_LEMUR:
+        return "Lemur";
+    case ANIMAL_JAGUAR:
+        return "Jaguar";
+    case ANIMAL_GUACAMAYA:
+        return "Guacamaya";
+    case ANIMAL_GORILLA:
+        return "Gorila";
+    case ANIMAL_CAMALEON:
+        return "Camaleon";
+    case ANIMAL_AVEARPIA:
+        return "Aguila arpia";
+    case ANIMAL_ANACONDAVERDE:
+        return "Anaconda verde";
+
+    case ANIMAL_VENADOBURA:
+        return "Venado bura";
+    case ANIMAL_TORTUGABOLSON:
+        return "Tortuga del bolson";
+    case ANIMAL_SERPIENTESIDEWINDER:
+        return "Serpiente sidewinder";
+    case ANIMAL_RATACANGURO:
+        return "Rata canguro";
+    case ANIMAL_PUMA:
+        return "Puma";
+    case ANIMAL_PECARIDECOLLAR:
+        return "Pecari de collar";
+    case ANIMAL_MURCIELAGO:
+        return "Murcielago";
+    case ANIMAL_LINCEROJO:
+        return "Lince rojo";
+    case ANIMAL_GATOMONTES:
+        return "Gato montes";
+    case ANIMAL_ESCORPION:
+        return "Escorpion";
+    case ANIMAL_COYOTE:
+        return "Coyote";
+    case ANIMAL_CORRECAMINOS:
+        return "Correcaminos";
+    case ANIMAL_CODORNIZGAMBEL:
+        return "Codorniz de Gambel";
+    case ANIMAL_CASCABEL:
+        return "Serpiente de cascabel";
+    case ANIMAL_BORREGOCIMARRON:
+        return "Borrego cimarron";
+    case ANIMAL_AGUILILLAHARRIS:
+        return "Aguililla de Harris";
+
+    case ANIMAL_UAPITI:
+        return "Uapiti";
+    case ANIMAL_PUERCOESPIN:
+        return "Puercoespin";
+    case ANIMAL_ONONEGRO:
+        return "Oso negro";
+    case ANIMAL_MONSTRUOGILAS:
+        return "Monstruo de Gila";
+    case ANIMAL_CUERVO:
+        return "Cuervo";
+    case ANIMAL_CACOMIXTLE:
+        return "Cacomixtle";
+    case ANIMAL_BORRENDO:
+        return "Berrendo";
+    case ANIMAL_ARDILLONROCA:
+        return "Ardillon de roca";
+    case ANIMAL_AGUILAREAL:
+        return "Aguila real";
+    case ANIMAL_AGUILACALVA:
+        return "Aguila calva";
+
+    default:
+        return "Animal";
+    }
+}
+
 // DIBUJAR LOS CUATRO ANIMALES CORRECTOS
 
 void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos)
@@ -779,15 +1025,13 @@ void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos)
             Rectangle origen = {
                 0, 0,
                 (float)animal.width,
-                (float)animal.height
-            };
+                (float)animal.height};
 
             Rectangle destino = {
                 juego->posicionesAnimales[i].posicion.x,
                 juego->posicionesAnimales[i].posicion.y,
                 tamano,
-                tamano
-            };
+                tamano};
 
             DrawTexturePro(
                 animal,
@@ -795,6 +1039,50 @@ void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos)
                 destino,
                 (Vector2){0, 0},
                 0.0f,
+                WHITE);
+
+            /*
+            const char *nombre = nombre_animal(juego->animalesRonda[i]);
+
+            int anchoTexto = MeasureText(nombre, 16);
+
+            DrawText(nombre, destino.x + (tamano - anchoTexto) / 2,
+                destino.y + tamano + 5, 16, WHITE);
+            */
+
+            const char *nombre = nombre_animal(
+                juego->animalesRonda[i]);
+
+            int tamano_texto = 16;
+            int ancho_texto = MeasureText(nombre, tamano_texto);
+
+            // Reducir el tamaño si el nombre es demasiado ancho
+            while (ancho_texto > 130 && tamano_texto > 10)
+            {
+                tamano_texto--;
+                ancho_texto = MeasureText(nombre, tamano_texto);
+            }
+
+            // Centrar el nombre debajo del animal
+            int posicionX = destino.x + (tamano - ancho_texto) / 2;
+
+            // Evitar que salga del lado izquierdo
+            if (posicionX < 5)
+            {
+                posicionX = 5;
+            }
+
+            // Evitar que salga del lado derecho
+            if (posicionX + ancho_texto > ANCHO - 5)
+            {
+                posicionX = ANCHO - ancho_texto - 5;
+            }
+
+            DrawText(
+                nombre,
+                posicionX,
+                destino.y + tamano + 5,
+                tamano_texto,
                 WHITE);
         }
     }
@@ -860,8 +1148,7 @@ void actualizarDragAndDrop(Juego *juego, const Recursos *recursos)
                 juego->posicionesAnimales[i].posicion.x,
                 juego->posicionesAnimales[i].posicion.y,
                 tamano,
-                tamano
-            };
+                tamano};
 
             if (CheckCollisionPointRec(mouse, animal))
             {
