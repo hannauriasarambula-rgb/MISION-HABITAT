@@ -108,6 +108,54 @@ int main(void)
     recursos.alce = LoadTexture("imagenesjuego/alce.png");
     recursos.aguilaimperial = LoadTexture("imagenesjuego/aguilaimperial.png");
 
+    /* ANIMALES CORRECTOS DE LA SELVA */
+    recursos.tucan = LoadTexture("imagenesjuego/tucan.png");
+    recursos.tapir = LoadTexture("imagenesjuego/tapir.png");
+    recursos.perezoso = LoadTexture("imagenesjuego/perezoso.png");
+    recursos.oselote = LoadTexture("imagenesjuego/oselote.png");
+    recursos.okapi = LoadTexture("imagenesjuego/okapi.png");
+    recursos.monoarana = LoadTexture("imagenesjuego/monoarana.png");
+    recursos.mariposamorfoazul = LoadTexture("imagenesjuego/mariposamorfoazul.png");
+    recursos.mantis = LoadTexture("imagenesjuego/mantis.png");
+    recursos.loro = LoadTexture("imagenesjuego/loro.png");
+    recursos.lemur = LoadTexture("imagenesjuego/lemur.png");
+    recursos.jaguar = LoadTexture("imagenesjuego/jaguar.png");
+    recursos.guacamaya = LoadTexture("imagenesjuego/guacamaya.png");
+    recursos.gorilla = LoadTexture("imagenesjuego/gorilla.png");
+    recursos.camaleon = LoadTexture("imagenesjuego/camaleon.png");
+    recursos.avearpia = LoadTexture("imagenesjuego/avearpia.png");
+    recursos.anacondaverde = LoadTexture("imagenesjuego/anacondaverde.png");
+
+    /* Animales del desierto */
+    recursos.venadobura = LoadTexture("imagenesjuego/venadobura.png");
+    recursos.tortugabolson = LoadTexture("imagenesjuego/tortugabolson.png");
+    recursos.serpientesidewinder = LoadTexture("imagenesjuego/serpientesidewinder.png");
+    recursos.ratacanguro = LoadTexture("imagenesjuego/ratacanguro.png");
+    recursos.puma = LoadTexture("imagenesjuego/puma.png");
+    recursos.pecaridecollar = LoadTexture("imagenesjuego/pecaridecollar.png");
+    recursos.murcielago = LoadTexture("imagenesjuego/murcielago.png");
+    recursos.lincerojo = LoadTexture("imagenesjuego/lincerojo.png");
+    recursos.gatomontes = LoadTexture("imagenesjuego/gatomontes.png");
+    recursos.escorpion = LoadTexture("imagenesjuego/escorpion.png");
+    recursos.coyote = LoadTexture("imagenesjuego/coyote.png");
+    recursos.correcaminos = LoadTexture("imagenesjuego/correcaminos.png");
+    recursos.codornizgambel = LoadTexture("imagenesjuego/codornizgambel.png");
+    recursos.cascabel = LoadTexture("imagenesjuego/cascabel.png");
+    recursos.borregocimarron = LoadTexture("imagenesjuego/borregocimarron.png");
+    recursos.aguilillaharris = LoadTexture("imagenesjuego/aguilillaharris.png");
+
+    /* Animales del cañón */
+    recursos.uapiti = LoadTexture("imagenesjuego/uapiti.png");
+    recursos.puercoespin = LoadTexture("imagenesjuego/puercoespin.png");
+    recursos.ononegro = LoadTexture("imagenesjuego/ononegro.png");
+    recursos.monstruogilas = LoadTexture("imagenesjuego/monstruogilas.png");
+    recursos.cuervo = LoadTexture("imagenesjuego/cuervo.png");
+    recursos.cacomixtle = LoadTexture("imagenesjuego/cacomixtle.png");
+    recursos.borrendo = LoadTexture("imagenesjuego/borrendo.png");
+    recursos.ardillonroca = LoadTexture("imagenesjuego/ardillonroca.png");
+    recursos.aguilareal = LoadTexture("imagenesjuego/aguilareal.png");
+    recursos.aguilacalva = LoadTexture("imagenesjuego/aguilacalva.png");
+
     SetTextureFilter(recursos.portada, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.fondoMenu, TEXTURE_FILTER_BILINEAR);   /* escalado suave */
    //ECOSISTEMAS
@@ -199,6 +247,54 @@ int main(void)
     SetTextureFilter(recursos.ardilla, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.alce, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.aguilaimperial, TEXTURE_FILTER_BILINEAR);
+
+    /* ANIMALES CORRECTOS DE LA SELVA */
+    SetTextureFilter(recursos.tucan, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.tapir, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.perezoso, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.oselote, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.okapi, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.monoarana, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.mariposamorfoazul, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.mantis, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.loro, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.lemur, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.jaguar, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.guacamaya, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.gorilla, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.camaleon, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.avearpia, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.anacondaverde, TEXTURE_FILTER_BILINEAR);
+
+    /* Animales del desierto */
+    SetTextureFilter(recursos.venadobura, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.tortugabolson, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.serpientesidewinder, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.ratacanguro, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.puma, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.pecaridecollar, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.murcielago, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.lincerojo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.gatomontes, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.escorpion, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.coyote, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.correcaminos, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.codornizgambel, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.cascabel, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.borregocimarron, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.aguilillaharris, TEXTURE_FILTER_BILINEAR);
+
+    /* Animales del cañón */
+    SetTextureFilter(recursos.uapiti, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.puercoespin, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.ononegro, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.monstruogilas, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.cuervo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.cacomixtle, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.borrendo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.ardillonroca, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.aguilareal, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.aguilacalva, TEXTURE_FILTER_BILINEAR);
 
     Juego juego = { 0 };
     juego.pantalla = PANTALLA_PRESENTACION;
@@ -433,6 +529,54 @@ case PANTALLA_JUEGO:
     UnloadTexture(recursos.ardilla);
     UnloadTexture(recursos.alce);
     UnloadTexture(recursos.aguilaimperial);
+
+    /* ANIMALES CORRECTOS DE LA SELVA */
+    UnloadTexture(recursos.tucan);
+    UnloadTexture(recursos.tapir);
+    UnloadTexture(recursos.perezoso);
+    UnloadTexture(recursos.oselote);
+    UnloadTexture(recursos.okapi);
+    UnloadTexture(recursos.monoarana);
+    UnloadTexture(recursos.mariposamorfoazul);
+    UnloadTexture(recursos.mantis);
+    UnloadTexture(recursos.loro);
+    UnloadTexture(recursos.lemur);
+    UnloadTexture(recursos.jaguar);
+    UnloadTexture(recursos.guacamaya);
+    UnloadTexture(recursos.gorilla);
+    UnloadTexture(recursos.camaleon);
+    UnloadTexture(recursos.avearpia);
+    UnloadTexture(recursos.anacondaverde);
+
+    /* Animales del desierto */
+    UnloadTexture(recursos.venadobura);
+    UnloadTexture(recursos.tortugabolson);
+    UnloadTexture(recursos.serpientesidewinder);
+    UnloadTexture(recursos.ratacanguro);
+    UnloadTexture(recursos.puma);
+    UnloadTexture(recursos.pecaridecollar);
+    UnloadTexture(recursos.murcielago);
+    UnloadTexture(recursos.lincerojo);
+    UnloadTexture(recursos.gatomontes);
+    UnloadTexture(recursos.escorpion);
+    UnloadTexture(recursos.coyote);
+    UnloadTexture(recursos.correcaminos);
+    UnloadTexture(recursos.codornizgambel);
+    UnloadTexture(recursos.cascabel);
+    UnloadTexture(recursos.borregocimarron);
+    UnloadTexture(recursos.aguilillaharris);
+
+    /* Animales del cañón */
+    UnloadTexture(recursos.uapiti);
+    UnloadTexture(recursos.puercoespin);
+    UnloadTexture(recursos.ononegro);
+    UnloadTexture(recursos.monstruogilas);
+    UnloadTexture(recursos.cuervo);
+    UnloadTexture(recursos.cacomixtle);
+    UnloadTexture(recursos.borrendo);
+    UnloadTexture(recursos.ardillonroca);
+    UnloadTexture(recursos.aguilareal);
+    UnloadTexture(recursos.aguilacalva);
     CloseWindow();
     return 0;
 }

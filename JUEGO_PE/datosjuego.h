@@ -112,7 +112,52 @@ typedef enum {
     ANIMAL_AZORCOMUN,
     ANIMAL_ARDILLA,
     ANIMAL_ALCE,
-    ANIMAL_AGUILAIMPERIAL
+    ANIMAL_AGUILAIMPERIAL,
+    /* ANIMALES CORRECTOS DE LA SELVA */
+    ANIMAL_TUCAN,
+    ANIMAL_TAPIR,
+    ANIMAL_PEREZOSO,
+    ANIMAL_OSELOTE,
+    ANIMAL_OKAPI,
+    ANIMAL_MONOARANA,
+    ANIMAL_MARIPOSAMORFOAZUL,
+    ANIMAL_MANTIS,
+    ANIMAL_LORO,
+    ANIMAL_LEMUR,
+    ANIMAL_JAGUAR,
+    ANIMAL_GUACAMAYA,
+    ANIMAL_GORILLA,
+    ANIMAL_CAMALEON,
+    ANIMAL_AVEARPIA,
+    ANIMAL_ANACONDAVERDE,
+    /* Animales del desierto */
+    ANIMAL_VENADOBURA,
+    ANIMAL_TORTUGABOLSON,
+    ANIMAL_SERPIENTESIDEWINDER,
+    ANIMAL_RATACANGURO,
+    ANIMAL_PUMA,
+    ANIMAL_PECARIDECOLLAR,
+    ANIMAL_MURCIELAGO,
+    ANIMAL_LINCEROJO,
+    ANIMAL_GATOMONTES,
+    ANIMAL_ESCORPION,
+    ANIMAL_COYOTE,
+    ANIMAL_CORRECAMINOS,
+    ANIMAL_CODORNIZGAMBEL,
+    ANIMAL_CASCABEL,
+    ANIMAL_BORREGOCIMARRON,
+    ANIMAL_AGUILILLAHARRIS,
+    /* Animales del cañón */
+    ANIMAL_UAPITI,
+    ANIMAL_PUERCOESPIN,
+    ANIMAL_ONONEGRO,
+    ANIMAL_MONSTRUOGILAS,
+    ANIMAL_CUERVO,
+    ANIMAL_CACOMIXTLE,
+    ANIMAL_BORRENDO,
+    ANIMAL_ARDILLONROCA,
+    ANIMAL_AGUILAREAL,
+    ANIMAL_AGUILACALVA
 } Animal;
 
 typedef struct {
@@ -120,6 +165,8 @@ typedef struct {
     Habitat habitat;
     bool exclusivoMar;
     bool correctoEnHabitat;
+    Habitat habitatSecundario;
+    bool tieneHabitatSecundario;
 } AnimalInfo;
 
 
@@ -162,6 +209,7 @@ typedef struct {
     Texture2D desierto;
     Texture2D selva;
     Texture2D canion;
+
     //ANIMALES SABANA
     Texture2D leon;
     Texture2D elefante;
@@ -179,7 +227,8 @@ typedef struct {
     Texture2D impala;
     Texture2D avestruz;
     Texture2D ave_sec;
-        /* ANIMALES CORRECTOS DEL MAR */
+
+    /* ANIMALES CORRECTOS DEL MAR */
     Texture2D cangrejo;
     Texture2D cocodrilo;
     Texture2D delfin;
@@ -206,7 +255,8 @@ typedef struct {
     Texture2D ormitorrinco;
     Texture2D pezdisco;
     Texture2D pezbetta;
-        /* ANIMALES CORRECTOS DE LA GRANJA */
+
+    /* ANIMALES CORRECTOS DE LA GRANJA */
     Texture2D vaca;
     Texture2D spirit;
     Texture2D raton;
@@ -223,6 +273,7 @@ typedef struct {
     Texture2D cerdo;
     Texture2D cabra;
     Texture2D burro;
+
     /* ANIMALES CORRECTOS DEL BOSQUE */
     Texture2D zorrorojo;
     Texture2D urogallo;
@@ -240,6 +291,54 @@ typedef struct {
     Texture2D ardilla;
     Texture2D alce;
     Texture2D aguilaimperial;
+
+    /* ANIMALES CORRECTOS DE LA SELVA */
+    Texture2D tucan;
+    Texture2D tapir;
+    Texture2D perezoso;
+    Texture2D oselote;
+    Texture2D okapi;
+    Texture2D monoarana;
+    Texture2D mariposamorfoazul;
+    Texture2D mantis;
+    Texture2D loro;
+    Texture2D lemur;
+    Texture2D jaguar;
+    Texture2D guacamaya;
+    Texture2D gorilla;
+    Texture2D camaleon;
+    Texture2D avearpia;
+    Texture2D anacondaverde;
+
+    /* Animales del desierto */
+    Texture2D venadobura;
+    Texture2D tortugabolson;
+    Texture2D serpientesidewinder;
+    Texture2D ratacanguro;
+    Texture2D puma;
+    Texture2D pecaridecollar;
+    Texture2D murcielago;
+    Texture2D lincerojo;
+    Texture2D gatomontes;
+    Texture2D escorpion;
+    Texture2D coyote;
+    Texture2D correcaminos;
+    Texture2D codornizgambel;
+    Texture2D cascabel;
+    Texture2D borregocimarron;
+    Texture2D aguilillaharris;
+
+    /* Animales del cañón */
+    Texture2D uapiti;
+    Texture2D puercoespin;
+    Texture2D ononegro;
+    Texture2D monstruogilas;
+    Texture2D cuervo;
+    Texture2D cacomixtle;
+    Texture2D borrendo;
+    Texture2D ardillonroca;
+    Texture2D aguilareal;
+    Texture2D aguilacalva;
 } Recursos;
 
 #endif

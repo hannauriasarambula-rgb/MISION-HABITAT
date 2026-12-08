@@ -63,7 +63,7 @@ static AnimalInfo bancoAnimales[] = {
     { ANIMAL_PAVO, HABITAT_GRANJA, false, true },
     { ANIMAL_PATO, HABITAT_GRANJA, false, true },
     { ANIMAL_OVEJA, HABITAT_GRANJA, false, true },
-    { ANIMAL_HALCON, HABITAT_GRANJA, false, true },
+    { ANIMAL_HALCON, HABITAT_GRANJA, false, true, HABITAT_CANION, true },
     { ANIMAL_GATO, HABITAT_GRANJA, false, true },
     { ANIMAL_GANSO, HABITAT_GRANJA, false, true },
     { ANIMAL_GANINA, HABITAT_GRANJA, false, true },
@@ -89,7 +89,55 @@ static AnimalInfo bancoAnimales[] = {
     { ANIMAL_AZORCOMUN, HABITAT_BOSQUE, false, true },
     { ANIMAL_ARDILLA, HABITAT_BOSQUE, false, true },
     { ANIMAL_ALCE, HABITAT_BOSQUE, false, true },
-    { ANIMAL_AGUILAIMPERIAL, HABITAT_BOSQUE, false, true }
+    { ANIMAL_AGUILAIMPERIAL, HABITAT_BOSQUE, false, true },
+
+    /* ANIMALES CORRECTOS DE LA SELVA */
+    { ANIMAL_TUCAN, HABITAT_SELVA, false, true },
+    { ANIMAL_TAPIR, HABITAT_SELVA, false, true },
+    { ANIMAL_PEREZOSO, HABITAT_SELVA, false, true },
+    { ANIMAL_OSELOTE, HABITAT_SELVA, false, true },
+    { ANIMAL_OKAPI, HABITAT_SELVA, false, true },
+    { ANIMAL_MONOARANA, HABITAT_SELVA, false, true },
+    { ANIMAL_MARIPOSAMORFOAZUL, HABITAT_SELVA, false, true },
+    { ANIMAL_MANTIS, HABITAT_SELVA, false, true },
+    { ANIMAL_LORO, HABITAT_SELVA, false, true },
+    { ANIMAL_LEMUR, HABITAT_SELVA, false, true },
+    { ANIMAL_JAGUAR, HABITAT_SELVA, false, true },
+    { ANIMAL_GUACAMAYA, HABITAT_SELVA, false, true },
+    { ANIMAL_GORILLA, HABITAT_SELVA, false, true },
+    { ANIMAL_CAMALEON, HABITAT_SELVA, false, true },
+    { ANIMAL_AVEARPIA, HABITAT_SELVA, false, true },
+    { ANIMAL_ANACONDAVERDE, HABITAT_SELVA, false, true },
+
+    /* Animales del desierto */
+    { ANIMAL_VENADOBURA, HABITAT_DESIERTO, false, true, HABITAT_CANION, true },
+    { ANIMAL_TORTUGABOLSON, HABITAT_DESIERTO, false, true },
+    { ANIMAL_SERPIENTESIDEWINDER, HABITAT_DESIERTO, false, true },
+    { ANIMAL_RATACANGURO, HABITAT_DESIERTO, false, true },
+    { ANIMAL_PUMA, HABITAT_DESIERTO, false, true, HABITAT_CANION, true },
+    { ANIMAL_PECARIDECOLLAR, HABITAT_DESIERTO, false, true },
+    { ANIMAL_MURCIELAGO, HABITAT_DESIERTO, false, true },
+    { ANIMAL_LINCEROJO, HABITAT_DESIERTO, false, true, HABITAT_CANION, true },
+    { ANIMAL_GATOMONTES, HABITAT_DESIERTO, false, true },
+    { ANIMAL_ESCORPION, HABITAT_DESIERTO, false, true },
+    { ANIMAL_COYOTE, HABITAT_DESIERTO, false, true },
+    { ANIMAL_CORRECAMINOS, HABITAT_DESIERTO, false, true },
+    { ANIMAL_CODORNIZGAMBEL, HABITAT_DESIERTO, false, true },
+    { ANIMAL_CASCABEL, HABITAT_DESIERTO, false, true, HABITAT_CANION, true },
+    { ANIMAL_BORREGOCIMARRON, HABITAT_DESIERTO, false, true, HABITAT_CANION, true },
+    { ANIMAL_AGUILILLAHARRIS, HABITAT_DESIERTO, false, true },
+
+    /* Animales nuevos del cañón */
+    { ANIMAL_UAPITI, HABITAT_CANION, false, true },
+    { ANIMAL_PUERCOESPIN, HABITAT_CANION, false, true },
+    { ANIMAL_ONONEGRO, HABITAT_CANION, false, true },
+    { ANIMAL_MONSTRUOGILAS, HABITAT_CANION, false, true },
+    { ANIMAL_CUERVO, HABITAT_CANION, false, true },
+    { ANIMAL_CACOMIXTLE, HABITAT_CANION, false, true },
+    { ANIMAL_BORRENDO, HABITAT_CANION, false, true },
+    { ANIMAL_ARDILLONROCA, HABITAT_CANION, false, true },
+    { ANIMAL_AGUILAREAL, HABITAT_CANION, false, true },
+    { ANIMAL_AGUILACALVA, HABITAT_CANION, false, true }
 
 };
 
@@ -138,8 +186,13 @@ int seleccionarAnimalesCorrectos(Habitat habitat, int seleccionados[])
 
     for (int i = 0; i < TOTAL_ANIMALES; i++) {
 
-        if (bancoAnimales[i].habitat == habitat &&
-            bancoAnimales[i].correctoEnHabitat) {
+        if (!bancoAnimales[i].correctoEnHabitat) {
+            continue;
+        }
+
+        if (bancoAnimales[i].habitat == habitat ||
+            (bancoAnimales[i].tieneHabitatSecundario &&
+             bancoAnimales[i].habitatSecundario == habitat)) {
 
             seleccionados[cantidad] = bancoAnimales[i].id;
             cantidad++;
@@ -151,15 +204,12 @@ int seleccionarAnimalesCorrectos(Habitat habitat, int seleccionados[])
 
 
 // SELECCIONAR ANIMALES INCORRECTOS
-
 int seleccionarAnimalesIncorrectos(Habitat habitat, int seleccionados[])
 {
     int cantidad = 0;
 
     for (int i = 0; i < TOTAL_ANIMALES; i++) {
 
-        // Si estamos en el mar, solamente usamos
-        // los animales marinos incorrectos.
         if (habitat == HABITAT_MAR) {
 
             if (bancoAnimales[i].exclusivoMar &&
@@ -168,14 +218,16 @@ int seleccionarAnimalesIncorrectos(Habitat habitat, int seleccionados[])
                 seleccionados[cantidad] = bancoAnimales[i].id;
                 cantidad++;
             }
-        }
 
-        // En los otros ecosistemas, usamos animales
-        // de otros hábitats, excepto los marinos.
-        else {
+        } else {
+
+            bool correctoEnEsteHabitat =
+                bancoAnimales[i].habitat == habitat ||
+                (bancoAnimales[i].tieneHabitatSecundario &&
+                 bancoAnimales[i].habitatSecundario == habitat);
 
             if (!bancoAnimales[i].exclusivoMar &&
-                bancoAnimales[i].habitat != habitat) {
+                !correctoEnEsteHabitat) {
 
                 seleccionados[cantidad] = bancoAnimales[i].id;
                 cantidad++;
@@ -521,7 +573,134 @@ Texture2D obtenerTexturaAnimal(int id, const Recursos *recursos)
         case ANIMAL_AGUILAIMPERIAL: 
             return recursos->aguilaimperial;
 
+        /* ANIMALES CORRECTOS DE LA SELVA */
+        case ANIMAL_TUCAN: 
+            return recursos->tucan;
 
+        case ANIMAL_TAPIR: 
+            return recursos->tapir;
+
+        case ANIMAL_PEREZOSO: 
+            return recursos->perezoso;
+
+        case ANIMAL_OSELOTE: 
+            return recursos->oselote;
+
+        case ANIMAL_OKAPI: 
+            return recursos->okapi;
+
+        case ANIMAL_MONOARANA: 
+            return recursos->monoarana;
+
+        case ANIMAL_MARIPOSAMORFOAZUL: 
+            return recursos->mariposamorfoazul;
+
+        case ANIMAL_MANTIS: 
+            return recursos->mantis;
+
+        case ANIMAL_LORO: 
+            return recursos->loro;
+
+        case ANIMAL_LEMUR: 
+            return recursos->lemur;
+
+        case ANIMAL_JAGUAR: 
+            return recursos->jaguar;
+
+        case ANIMAL_GUACAMAYA: 
+            return recursos->guacamaya;
+
+        case ANIMAL_GORILLA: 
+            return recursos->gorilla;
+
+        case ANIMAL_CAMALEON: 
+            return recursos->camaleon;
+
+        case ANIMAL_AVEARPIA: 
+            return recursos->avearpia;
+
+        case ANIMAL_ANACONDAVERDE: 
+            return recursos->anacondaverde;
+
+        /* Animales del desierto */
+        case ANIMAL_VENADOBURA: 
+            return recursos->venadobura;
+
+        case ANIMAL_TORTUGABOLSON: 
+            return recursos->tortugabolson;
+
+        case ANIMAL_SERPIENTESIDEWINDER: 
+            return recursos->serpientesidewinder;
+
+        case ANIMAL_RATACANGURO: 
+            return recursos->ratacanguro;
+
+        case ANIMAL_PUMA: 
+            return recursos->puma;
+
+        case ANIMAL_PECARIDECOLLAR: 
+            return recursos->pecaridecollar;
+
+        case ANIMAL_MURCIELAGO: 
+            return recursos->murcielago;
+
+        case ANIMAL_LINCEROJO: 
+            return recursos->lincerojo;
+
+        case ANIMAL_GATOMONTES: 
+            return recursos->gatomontes;
+
+        case ANIMAL_ESCORPION: 
+            return recursos->escorpion;
+
+        case ANIMAL_COYOTE: 
+            return recursos->coyote;
+
+        case ANIMAL_CORRECAMINOS: 
+            return recursos->correcaminos;
+
+        case ANIMAL_CODORNIZGAMBEL: 
+            return recursos->codornizgambel;
+
+        case ANIMAL_CASCABEL: 
+            return recursos->cascabel;
+
+        case ANIMAL_BORREGOCIMARRON: 
+            return recursos->borregocimarron;
+
+        case ANIMAL_AGUILILLAHARRIS: 
+            return recursos->aguilillaharris;
+
+        /* Animales del cañón */
+        case ANIMAL_UAPITI: 
+            return recursos->uapiti;
+
+        case ANIMAL_PUERCOESPIN: 
+            return recursos->puercoespin;
+
+        case ANIMAL_ONONEGRO: 
+            return recursos->ononegro;
+
+        case ANIMAL_MONSTRUOGILAS: 
+            return recursos->monstruogilas;
+
+        case ANIMAL_CUERVO: 
+            return recursos->cuervo;
+
+        case ANIMAL_CACOMIXTLE: 
+            return recursos->cacomixtle;
+
+        case ANIMAL_BORRENDO: 
+            return recursos->borrendo;
+
+        case ANIMAL_ARDILLONROCA: 
+            return recursos->ardillonroca;
+
+        case ANIMAL_AGUILAREAL: 
+            return recursos->aguilareal;
+            
+        case ANIMAL_AGUILACALVA: 
+            return recursos->aguilacalva;
 
         default:
             return (Texture2D){ 0 };
