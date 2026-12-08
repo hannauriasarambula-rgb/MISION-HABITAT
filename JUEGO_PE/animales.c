@@ -1,0 +1,606 @@
+// FUNCIONES DE ANIMALES
+// PROPIEDAD DE:
+// HANNA KAMYLAH URIAS ARAMBULA
+// MARLA VEGA SOLORIO
+#include "animales.h"
+
+// BANCO GENERAL DE ANIMALES
+
+
+static AnimalInfo bancoAnimales[] = {
+
+    // ANIMALES DE LA SABANA
+    { ANIMAL_ELEFANTE, HABITAT_SABANA, false, true },
+    { ANIMAL_HIPOPOTAMO, HABITAT_SABANA, false, true },
+    { ANIMAL_LEON, HABITAT_SABANA, false, true },
+    { ANIMAL_JIRAFA, HABITAT_SABANA, false, true },
+    { ANIMAL_HIENA, HABITAT_SABANA, false, true },
+    { ANIMAL_SURICATA, HABITAT_SABANA, false, true },
+    { ANIMAL_RINOCERONTE, HABITAT_SABANA, false, true },
+    { ANIMAL_CEBRA, HABITAT_SABANA, false, true },
+    { ANIMAL_BUFALO_AF, HABITAT_SABANA, false, true },
+    { ANIMAL_NU, HABITAT_SABANA, false, true },
+    { ANIMAL_GUEPARDO, HABITAT_SABANA, false, true },
+    { ANIMAL_FACOQUERO, HABITAT_SABANA, false, true },
+    { ANIMAL_CHACAL, HABITAT_SABANA, false, true },
+    { ANIMAL_IMPALA, HABITAT_SABANA, false, true },
+    { ANIMAL_AVESTRUZ, HABITAT_SABANA, false, true },
+    { ANIMAL_AVE_SEC, HABITAT_SABANA, false, true },
+
+    // ANIMALES CORRECTOS DEL MAR
+    { ANIMAL_CANGREJO, HABITAT_MAR, true, true },
+    { ANIMAL_COCODRILO, HABITAT_MAR, true, true },
+    { ANIMAL_DELFIN, HABITAT_MAR, true, true },
+    { ANIMAL_ESTRELLAMAR, HABITAT_MAR, true, true },
+    { ANIMAL_FOCA, HABITAT_MAR, true, true },
+    { ANIMAL_MEDUSA, HABITAT_MAR, true, true },
+    { ANIMAL_MORSA, HABITAT_MAR, true, true },
+    { ANIMAL_PULPO, HABITAT_MAR, true, true },
+    { ANIMAL_SEAHORSE, HABITAT_MAR, true, true },
+    { ANIMAL_TORTUGA, HABITAT_MAR, true, true },
+    { ANIMAL_TIBURON, HABITAT_MAR, true, true },
+    { ANIMAL_BALLENA, HABITAT_MAR, true, true },
+
+    // ANIMALES INCORRECTOS EXCLUSIVOS DEL MAR
+    { ANIMAL_CAIMAN, HABITAT_MAR, true, false },
+    { ANIMAL_AXOLOTL, HABITAT_MAR, true, false },
+    { ANIMAL_CAPIBARA, HABITAT_MAR, true, false },
+    { ANIMAL_NUTRIA, HABITAT_MAR, true, false },
+    { ANIMAL_CASTOR, HABITAT_MAR, true, false },
+    { ANIMAL_RANA, HABITAT_MAR, true, false },
+    { ANIMAL_PIRANA, HABITAT_MAR, true, false },
+    { ANIMAL_PEZGATO, HABITAT_MAR, true, false },
+    { ANIMAL_DELFINROSA, HABITAT_MAR, true, false },
+    { ANIMAL_ORMITORRINCO, HABITAT_MAR, true, false },
+    { ANIMAL_PEZDISCO, HABITAT_MAR, true, false },
+    { ANIMAL_PEZBETTA, HABITAT_MAR, true, false },
+
+    // ANIMALES CORRECTOS DE LA GRANJA
+    { ANIMAL_VACA, HABITAT_GRANJA, false, true },
+    { ANIMAL_SPIRIT, HABITAT_GRANJA, false, true },
+    { ANIMAL_RATON, HABITAT_GRANJA, false, true },
+    { ANIMAL_PERRO, HABITAT_GRANJA, false, true },
+    { ANIMAL_PAVO, HABITAT_GRANJA, false, true },
+    { ANIMAL_PATO, HABITAT_GRANJA, false, true },
+    { ANIMAL_OVEJA, HABITAT_GRANJA, false, true },
+    { ANIMAL_HALCON, HABITAT_GRANJA, false, true },
+    { ANIMAL_GATO, HABITAT_GRANJA, false, true },
+    { ANIMAL_GANSO, HABITAT_GRANJA, false, true },
+    { ANIMAL_GANINA, HABITAT_GRANJA, false, true },
+    { ANIMAL_GALLO, HABITAT_GRANJA, false, true },
+    { ANIMAL_CONEJO, HABITAT_GRANJA, false, true },
+    { ANIMAL_CERDO, HABITAT_GRANJA, false, true },
+    { ANIMAL_CABRA, HABITAT_GRANJA, false, true },
+    { ANIMAL_BURRO, HABITAT_GRANJA, false, true },
+
+    /* ANIMALES CORRECTOS DEL BOSQUE */
+    { ANIMAL_ZORROROJO, HABITAT_BOSQUE, false, true },
+    { ANIMAL_UROGALLO, HABITAT_BOSQUE, false, true },
+    { ANIMAL_TEJON, HABITAT_BOSQUE, false, true },
+    { ANIMAL_PAJCARPINTERO, HABITAT_BOSQUE, false, true },
+    { ANIMAL_OSOPARDO, HABITAT_BOSQUE, false, true },
+    { ANIMAL_LOBOGRIS, HABITAT_BOSQUE, false, true },
+    { ANIMAL_LIRONCARETO, HABITAT_BOSQUE, false, true },
+    { ANIMAL_LINCEBOREAL, HABITAT_BOSQUE, false, true },
+    { ANIMAL_JABALI, HABITAT_BOSQUE, false, true },
+    { ANIMAL_CABRAMONTES, HABITAT_BOSQUE, false, true },
+    { ANIMAL_BUHO, HABITAT_BOSQUE, false, true },
+    { ANIMAL_BAMBI, HABITAT_BOSQUE, false, true },
+    { ANIMAL_AZORCOMUN, HABITAT_BOSQUE, false, true },
+    { ANIMAL_ARDILLA, HABITAT_BOSQUE, false, true },
+    { ANIMAL_ALCE, HABITAT_BOSQUE, false, true },
+    { ANIMAL_AGUILAIMPERIAL, HABITAT_BOSQUE, false, true }
+
+};
+
+
+#define TOTAL_ANIMALES (sizeof(bancoAnimales) / sizeof(bancoAnimales[0]))
+
+
+// IDENTIFICAR EL HABITAT DE LA PARTIDA
+
+Habitat obtenerHabitat(int dificultad, int ecosistema)
+{
+    if (dificultad == 0) {
+        switch (ecosistema) {
+            case 0: return HABITAT_SABANA;
+            case 1: return HABITAT_MAR;
+            case 2: return HABITAT_GRANJA;
+        }
+    }
+
+    else if (dificultad == 1) {
+        switch (ecosistema) {
+            case 0: return HABITAT_BOSQUE;
+            case 1: return HABITAT_DESIERTO;
+            case 2: return HABITAT_SELVA;
+        }
+    }
+
+    else if (dificultad == 2) {
+        switch (ecosistema) {
+            case 0: return HABITAT_SABANA;
+            case 1: return HABITAT_SELVA;
+            case 2: return HABITAT_CANION;
+        }
+    }
+
+    return HABITAT_SABANA;
+}
+
+
+// SELECCIONAR ANIMALES CORRECTOS
+
+
+int seleccionarAnimalesCorrectos(Habitat habitat, int seleccionados[])
+{
+    int cantidad = 0;
+
+    for (int i = 0; i < TOTAL_ANIMALES; i++) {
+
+        if (bancoAnimales[i].habitat == habitat &&
+            bancoAnimales[i].correctoEnHabitat) {
+
+            seleccionados[cantidad] = bancoAnimales[i].id;
+            cantidad++;
+        }
+    }
+
+    return cantidad;
+}
+
+
+// SELECCIONAR ANIMALES INCORRECTOS
+
+int seleccionarAnimalesIncorrectos(Habitat habitat, int seleccionados[])
+{
+    int cantidad = 0;
+
+    for (int i = 0; i < TOTAL_ANIMALES; i++) {
+
+        // Si estamos en el mar, solamente usamos
+        // los animales marinos incorrectos.
+        if (habitat == HABITAT_MAR) {
+
+            if (bancoAnimales[i].exclusivoMar &&
+                !bancoAnimales[i].correctoEnHabitat) {
+
+                seleccionados[cantidad] = bancoAnimales[i].id;
+                cantidad++;
+            }
+        }
+
+        // En los otros ecosistemas, usamos animales
+        // de otros hábitats, excepto los marinos.
+        else {
+
+            if (!bancoAnimales[i].exclusivoMar &&
+                bancoAnimales[i].habitat != habitat) {
+
+                seleccionados[cantidad] = bancoAnimales[i].id;
+                cantidad++;
+            }
+        }
+    }
+
+    return cantidad;
+}
+
+
+
+// PREPARAR LOS CUATRO ANIMALES CORRECTOS
+
+
+void prepararRonda(Juego *juego)
+{
+    int candidatosCorrectos[TOTAL_ANIMALES];
+    int candidatosIncorrectos[TOTAL_ANIMALES];
+
+    /* Identificar el ecosistema actual */
+    Habitat habitat = (Habitat)
+        juego->ordenEcosistemas[juego->ecosistemaActual];
+
+    /* Determinar cuántos animales necesitamos */
+    int cantidadCorrectos;
+    int cantidadIncorrectos;
+
+    if (juego->ecosistemaActual <= 1) 
+    {
+        cantidadCorrectos = 3;
+        cantidadIncorrectos = 2;
+    }
+    else 
+    if (juego->ecosistemaActual <= 3) 
+    {
+        cantidadCorrectos = 4;
+        cantidadIncorrectos = 3;
+    }
+    else 
+    if (juego->ecosistemaActual <= 5) 
+    {
+        cantidadCorrectos = 5;
+        cantidadIncorrectos = 4;
+    }
+    else 
+    {
+        cantidadCorrectos = 6;
+        cantidadIncorrectos = 4;
+    }
+
+    /* Obtener los animales disponibles */
+    int totalCorrectos = seleccionarAnimalesCorrectos(
+        habitat, candidatosCorrectos
+    );
+
+    int totalIncorrectos = seleccionarAnimalesIncorrectos(
+        habitat, candidatosIncorrectos
+    );
+
+    juego->cantidadAnimales = 0;
+    juego->rondaPreparada = false;
+
+    /* Comprobar que existan suficientes animales */
+    if (totalCorrectos < cantidadCorrectos ||
+        totalIncorrectos < cantidadIncorrectos) {
+        return;
+    }
+
+    /* Seleccionar animales correctos al azar */
+    for (int i = 0; i < cantidadCorrectos; i++) {
+
+        int aleatorio = GetRandomValue(i, totalCorrectos - 1);
+
+        int temporal = candidatosCorrectos[i];
+        candidatosCorrectos[i] = candidatosCorrectos[aleatorio];
+        candidatosCorrectos[aleatorio] = temporal;
+
+        juego->animalesRonda[i] = candidatosCorrectos[i];
+        juego->animalesCorrectos[i] = true;
+    }
+
+    /* Seleccionar animales incorrectos al azar */
+    for (int i = 0; i < cantidadIncorrectos; i++) {
+
+        int aleatorio = GetRandomValue(i, totalIncorrectos - 1);
+
+        int temporal = candidatosIncorrectos[i];
+        candidatosIncorrectos[i] = candidatosIncorrectos[aleatorio];
+        candidatosIncorrectos[aleatorio] = temporal;
+
+        int posicion = cantidadCorrectos + i;
+
+        juego->animalesRonda[posicion] = candidatosIncorrectos[i];
+        juego->animalesCorrectos[posicion] = false;
+    }
+
+    /* Mezclar todas las opciones para cambiar su posición */
+    int total = cantidadCorrectos + cantidadIncorrectos;
+
+    for (int i = total - 1; i > 0; i--) {
+
+        int aleatorio = GetRandomValue(0, i);
+
+        int temporalAnimal = juego->animalesRonda[i];
+        juego->animalesRonda[i] = juego->animalesRonda[aleatorio];
+        juego->animalesRonda[aleatorio] = temporalAnimal;
+
+        bool temporalCorrecto = juego->animalesCorrectos[i];
+        juego->animalesCorrectos[i] = juego->animalesCorrectos[aleatorio];
+        juego->animalesCorrectos[aleatorio] = temporalCorrecto;
+    }
+
+    juego->cantidadAnimales = total;
+    juego->rondaPreparada = true;
+}
+
+
+
+// OBTENER LA TEXTURA DE CADA ANIMAL
+
+Texture2D obtenerTexturaAnimal(int id, const Recursos *recursos)
+{
+    switch (id) {
+
+        case ANIMAL_ELEFANTE:
+            return recursos->elefante;
+
+        case ANIMAL_HIPOPOTAMO:
+            return recursos->hipopotamo;
+
+        case ANIMAL_LEON:
+            return recursos->leon;
+
+        case ANIMAL_JIRAFA:
+            return recursos->jirafa;
+
+        case ANIMAL_HIENA:
+            return recursos->hyena;
+
+        case ANIMAL_SURICATA:
+            return recursos->suricata;
+
+        case ANIMAL_RINOCERONTE:
+            return recursos->rinoceronte;
+
+        case ANIMAL_CEBRA:
+            return recursos->cebra;
+
+        case ANIMAL_BUFALO_AF:
+            return recursos->bufalo_af;
+
+        case ANIMAL_NU:
+            return recursos->nu;
+
+        case ANIMAL_GUEPARDO:
+            return recursos->guepardo;
+
+        case ANIMAL_FACOQUERO:
+            return recursos->facoquero;
+
+        case ANIMAL_CHACAL:
+            return recursos->chacal;
+
+        case ANIMAL_IMPALA:
+            return recursos->impala;
+
+        case ANIMAL_AVESTRUZ:
+            return recursos->avestruz;
+
+        case ANIMAL_AVE_SEC:
+            return recursos->ave_sec;
+        
+        /* ANIMALES CORRECTOS DEL MAR */
+        case ANIMAL_CANGREJO:
+            return recursos->cangrejo;
+
+        case ANIMAL_COCODRILO:
+            return recursos->cocodrilo;
+
+        case ANIMAL_DELFIN:
+            return recursos->delfin;
+
+        case ANIMAL_ESTRELLAMAR:
+            return recursos->estrellamar;
+
+        case ANIMAL_FOCA:
+            return recursos->foca;
+
+        case ANIMAL_MEDUSA:
+            return recursos->medusa;
+
+        case ANIMAL_MORSA:
+            return recursos->morsa;
+
+        case ANIMAL_PULPO:
+            return recursos->pulpo;
+
+        case ANIMAL_SEAHORSE:
+            return recursos->seahorse;
+
+        case ANIMAL_TORTUGA:
+            return recursos->tortuga;
+
+        case ANIMAL_TIBURON:
+            return recursos->tiburon;
+
+        case ANIMAL_BALLENA:
+            return recursos->ballena;
+
+        /* ANIMALES INCORRECTOS EXCLUSIVOS DEL MAR */
+        case ANIMAL_CAIMAN:
+            return recursos->caiman;
+
+        case ANIMAL_AXOLOTL:
+            return recursos->axolotl;
+
+        case ANIMAL_CAPIBARA:
+            return recursos->capibara;
+
+        case ANIMAL_NUTRIA:
+            return recursos->nutria;
+
+        case ANIMAL_CASTOR:
+            return recursos->castor;
+
+        case ANIMAL_RANA:
+            return recursos->rana;
+
+        case ANIMAL_PIRANA:
+            return recursos->pirana;
+
+        case ANIMAL_PEZGATO:
+            return recursos->pezgato;
+
+        case ANIMAL_DELFINROSA:
+            return recursos->delfinrosa;
+
+        case ANIMAL_ORMITORRINCO:
+            return recursos->ormitorrinco;
+
+        case ANIMAL_PEZDISCO:
+            return recursos->pezdisco;
+
+        case ANIMAL_PEZBETTA:
+            return recursos->pezbetta;
+                
+        /* ANIMALES CORRECTOS DE LA GRANJA */
+        case ANIMAL_VACA:
+            return recursos->vaca;
+
+        case ANIMAL_SPIRIT:
+            return recursos->spirit;
+
+        case ANIMAL_RATON:
+            return recursos->raton;
+
+        case ANIMAL_PERRO:
+            return recursos->perro;
+
+        case ANIMAL_PAVO:
+            return recursos->pavo;
+
+        case ANIMAL_PATO:
+            return recursos->pato;
+
+        case ANIMAL_OVEJA:
+            return recursos->oveja;
+
+        case ANIMAL_HALCON:
+            return recursos->halcon;
+
+        case ANIMAL_GATO:
+            return recursos->gato;
+
+        case ANIMAL_GANSO:
+            return recursos->ganso;
+
+        case ANIMAL_GANINA:
+            return recursos->ganina;
+
+        case ANIMAL_GALLO:
+            return recursos->gallo;
+
+        case ANIMAL_CONEJO:
+            return recursos->conejo;
+
+        case ANIMAL_CERDO:
+            return recursos->cerdo;
+
+        case ANIMAL_CABRA:
+            return recursos->cabra;
+
+        case ANIMAL_BURRO:
+            return recursos->burro;
+        
+        /* ANIMALES CORRECTOS DEL BOSQUE */
+        case ANIMAL_ZORROROJO: 
+            return recursos->zorrorojo;
+
+        case ANIMAL_UROGALLO: 
+            return recursos->urogallo;
+
+        case ANIMAL_TEJON: 
+            return recursos->tejon;
+
+        case ANIMAL_PAJCARPINTERO: 
+            return recursos->pajcarpintero;
+
+        case ANIMAL_OSOPARDO: 
+            return recursos->osopardo;
+
+        case ANIMAL_LOBOGRIS: 
+            return recursos->lobogris;
+
+        case ANIMAL_LIRONCARETO: 
+            return recursos->lironcareto;
+
+        case ANIMAL_LINCEBOREAL: 
+            return recursos->linceboreal;
+
+        case ANIMAL_JABALI: 
+            return recursos->jabali;
+
+        case ANIMAL_CABRAMONTES: 
+            return recursos->cabramontes;
+
+        case ANIMAL_BUHO: 
+            return recursos->buho;
+
+        case ANIMAL_BAMBI: 
+            return recursos->bambi;
+
+        case ANIMAL_AZORCOMUN: 
+            return recursos->azorcomun;
+
+        case ANIMAL_ARDILLA: 
+            return recursos->ardilla;
+
+        case ANIMAL_ALCE: 
+            return recursos->alce;
+            
+        case ANIMAL_AGUILAIMPERIAL: 
+            return recursos->aguilaimperial;
+
+
+
+        default:
+            return (Texture2D){ 0 };
+    }
+}
+
+
+// DIBUJAR LOS CUATRO ANIMALES CORRECTOS
+
+
+void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos)
+{
+    if (!juego->rondaPreparada) {
+        return;
+    }
+
+    // Cinco posiciones por fila
+    int posicionesX[5] = { 90, 340, 590, 840, 1090 };
+
+    // Dos filas para un maximo de diez animales
+    int posicionesY[2] = { 580, 700 };
+
+    for (int i = 0; i < juego->cantidadAnimales && i < 10; i++) {
+
+        Texture2D animal = obtenerTexturaAnimal(
+            juego->animalesRonda[i],
+            recursos
+        );
+
+        if (animal.id != 0) {
+
+            int columna = i % 5;
+            int fila = i / 5;
+
+            Rectangle origen = {
+                0, 0,
+                (float)animal.width,
+                (float)animal.height
+            };
+
+            Rectangle destino = {
+                (float)posicionesX[columna],
+                (float)posicionesY[fila],
+                100,
+                100
+            };
+
+            DrawTexturePro(
+                animal,
+                origen,
+                destino,
+                (Vector2){ 0, 0 },
+                0.0f,
+                WHITE
+            );
+        }
+    }
+}
+
+
+void prepararOrdenEcosistemas(Juego *juego)
+{
+    /* Guardar los siete ecosistemas */
+    for (int i = 0; i < 7; i++) {
+        juego->ordenEcosistemas[i] = i;
+    }
+
+    /* Mezclar los ecosistemas aleatoriamente */
+    for (int i = 6; i > 0; i--) {
+        int posicionAleatoria = GetRandomValue(0, i);
+
+        int temporal = juego->ordenEcosistemas[i];
+
+        juego->ordenEcosistemas[i] =
+            juego->ordenEcosistemas[posicionAleatoria];
+
+        juego->ordenEcosistemas[posicionAleatoria] = temporal;
+    }
+
+    /* Comenzar desde el primer ecosistema */
+    juego->ecosistemaActual = 0;
+}

@@ -5,187 +5,8 @@
 
 #include "datosjuego.h"
 #include "menu.h"
+#include "animales.h"
 #include <time.h>
-
-// IDENTIFICAR EL HABITAT DE LA PARTIDA
-
-Habitat obtenerHabitat(int dificultad, int ecosistema)
-{
-    if (dificultad == 0) {
-        switch (ecosistema) {
-            case 0: return HABITAT_SABANA;
-            case 1: return HABITAT_MAR;
-            case 2: return HABITAT_ANTARTIDA;
-        }
-    }
-
-    else if (dificultad == 1) {
-        switch (ecosistema) {
-            case 0: return HABITAT_BOSQUE;
-            case 1: return HABITAT_DESIERTO;
-            case 2: return HABITAT_SELVA;
-        }
-    }
-
-    else if (dificultad == 2) {
-        switch (ecosistema) {
-            case 0: return HABITAT_SABANA;
-            case 1: return HABITAT_SELVA;
-            case 2: return HABITAT_CANION;
-        }
-    }
-
-    return HABITAT_SABANA;
-}
-
-// BANCO GENERAL DE ANIMALES
-
-AnimalInfo bancoAnimales[] = {
-
-    // ANIMALES DE LA SABANA
-    { ANIMAL_ELEFANTE, HABITAT_SABANA },
-    { ANIMAL_HIPOPOTAMO, HABITAT_SABANA },
-    { ANIMAL_LEON, HABITAT_SABANA },
-    { ANIMAL_JIRAFA, HABITAT_SABANA },
-    { ANIMAL_HIENA, HABITAT_SABANA },
-    { ANIMAL_SURICATA, HABITAT_SABANA },
-    { ANIMAL_RINOCERONTE, HABITAT_SABANA },
-    { ANIMAL_CEBRA, HABITAT_SABANA },
-    { ANIMAL_BUFALO_AF, HABITAT_SABANA },
-    { ANIMAL_NU, HABITAT_SABANA },
-    { ANIMAL_GUEPARDO, HABITAT_SABANA },
-    { ANIMAL_FACOQUERO, HABITAT_SABANA },
-    { ANIMAL_CHACAL, HABITAT_SABANA },
-    { ANIMAL_IMPALA, HABITAT_SABANA },
-    { ANIMAL_AVESTRUZ, HABITAT_SABANA },
-    { ANIMAL_AVE_SEC, HABITAT_SABANA },
-
-};
-
-#define TOTAL_ANIMALES (sizeof(bancoAnimales) / sizeof(bancoAnimales[0]))
-
-int seleccionarAnimalesCorrectos(Habitat habitat, int seleccionados[])
-{
-    int cantidad = 0;
-
-    for (int i = 0; i < TOTAL_ANIMALES; i++) {
-
-        if (bancoAnimales[i].habitat == habitat) {
-
-            seleccionados[cantidad] = bancoAnimales[i].id;
-            cantidad++;
-        }
-    }
-
-    return cantidad;
-}
-
-int seleccionarAnimalesIncorrectos(Habitat habitat, int seleccionados[])
-{
-    int cantidad = 0;
-
-    for (int i = 0; i < TOTAL_ANIMALES; i++) {
-
-        if (bancoAnimales[i].habitat != habitat) {
-
-            seleccionados[cantidad] = bancoAnimales[i].id;
-            cantidad++;
-        }
-    }
-
-    return cantidad;
-}
-
-void prepararRonda(Juego *juego)
-{
-    int candidatos[TOTAL_ANIMALES];
-
-    Habitat habitat = obtenerHabitat(
-        juego->dificultad,
-        juego->ecosistema
-    );
-
-    int cantidad = seleccionarAnimalesCorrectos(
-        habitat,
-        candidatos
-    );
-
-    juego->cantidadAnimales = 0;
-
-    if (cantidad < 4) {
-        return;
-    }
-
-    // Seleccionar 4 animales diferentes al azar
-    for (int i = 0; i < 4; i++) {
-        int aleatorio = GetRandomValue(i, cantidad - 1);
-
-        int temporal = candidatos[i];
-        candidatos[i] = candidatos[aleatorio];
-        candidatos[aleatorio] = temporal;
-
-        juego->animalesRonda[i] = candidatos[i];
-    }
-
-    juego->cantidadAnimales = 4;
-    juego->rondaPreparada = true;
-}
-
-Texture2D obtenerTexturaAnimal(int id, const Recursos *recursos)
-{
-    switch (id) {
-
-        case ANIMAL_ELEFANTE:
-            return recursos->elefante;
-
-        case ANIMAL_HIPOPOTAMO:
-            return recursos->hipopotamo;
-
-        case ANIMAL_LEON:
-            return recursos->leon;
-
-        case ANIMAL_JIRAFA:
-            return recursos->jirafa;
-
-        case ANIMAL_HIENA:
-            return recursos->hyena;
-
-        case ANIMAL_SURICATA:
-            return recursos->suricata;
-
-        case ANIMAL_RINOCERONTE:
-            return recursos->rinoceronte;
-
-        case ANIMAL_CEBRA:
-            return recursos->cebra;
-
-        case ANIMAL_BUFALO_AF:
-            return recursos->bufalo_af;
-        case ANIMAL_NU:
-            return recursos->nu;
-
-        case ANIMAL_GUEPARDO:
-            return recursos->guepardo;
-
-        case ANIMAL_FACOQUERO:
-            return recursos->facoquero;
-
-        case ANIMAL_CHACAL:
-            return recursos->chacal;
-
-        case ANIMAL_IMPALA:
-            return recursos->impala;
-
-        case ANIMAL_AVESTRUZ:
-            return recursos->avestruz;
-
-        case ANIMAL_AVE_SEC:
-            return recursos->ave_sec;
-
-        default:
-            return (Texture2D){ 0 };
-    }
-}
 
 int main(void)
 {
@@ -200,7 +21,7 @@ int main(void)
     //ECOSISTEMAS
     recursos.sabana = LoadTexture("imagenesjuego/sabana_convertida.png");
     recursos.mar = LoadTexture("imagenesjuego/mar.png");
-    recursos.antartida = LoadTexture("imagenesjuego/antartida.png");
+    recursos.granja = LoadTexture("imagenesjuego/granja.png");
     recursos.bosque = LoadTexture("imagenesjuego/bosque.png");
     recursos.desierto = LoadTexture("imagenesjuego/desierto.png");
     recursos.selva = LoadTexture("imagenesjuego/selva.png");
@@ -222,15 +43,77 @@ int main(void)
     recursos.impala = LoadTexture("imagenesjuego/impala.png");
     recursos.avestruz = LoadTexture("imagenesjuego/avestruz (1).png");
     recursos.ave_sec = LoadTexture("imagenesjuego/ave_sec.png");
+    //ANIMALES DEL MAR
+    /* ANIMALES CORRECTOS DEL MAR */
+    recursos.cangrejo = LoadTexture("imagenesjuego/cangrejo.png");
+    recursos.cocodrilo = LoadTexture("imagenesjuego/cocodrilo.png");
+    recursos.delfin = LoadTexture("imagenesjuego/delfin.png");
+    recursos.estrellamar = LoadTexture("imagenesjuego/estrellamar.png");
+    recursos.foca = LoadTexture("imagenesjuego/foca.png");
+    recursos.medusa = LoadTexture("imagenesjuego/medusa.png");
+    recursos.morsa = LoadTexture("imagenesjuego/morsa.png");
+    recursos.pulpo = LoadTexture("imagenesjuego/pulpo.png");
+    recursos.seahorse = LoadTexture("imagenesjuego/seahorse.png");
+    recursos.tortuga = LoadTexture("imagenesjuego/tortuga.png");
+    recursos.tiburon = LoadTexture("imagenesjuego/tiburon.png");
+    recursos.ballena = LoadTexture("imagenesjuego/ballena.png");
 
+    /* ANIMALES INCORRECTOS EXCLUSIVOS DEL MAR */
+    recursos.caiman = LoadTexture("imagenesjuego/caiman.png");
+    recursos.axolotl = LoadTexture("imagenesjuego/axolotl.png");
+    recursos.capibara = LoadTexture("imagenesjuego/capibara.png");
+    recursos.nutria = LoadTexture("imagenesjuego/nutria.png");
+    recursos.castor = LoadTexture("imagenesjuego/castor.png");
+    recursos.rana = LoadTexture("imagenesjuego/rana.png");
+    recursos.pirana = LoadTexture("imagenesjuego/pirana.png");
+    recursos.pezgato = LoadTexture("imagenesjuego/pezgato.png");
+    recursos.delfinrosa = LoadTexture("imagenesjuego/delfinrosa.png");
+    recursos.ormitorrinco = LoadTexture("imagenesjuego/ormitorrinco.png");
+    recursos.pezdisco = LoadTexture("imagenesjuego/pezdisco.png");
+    recursos.pezbetta = LoadTexture("imagenesjuego/pezbetta.png");
 
+    /* ANIMALES CORRECTOS DE LA GRANJA */
+    recursos.vaca = LoadTexture("imagenesjuego/vaca.png");
+    recursos.spirit = LoadTexture("imagenesjuego/spirit.png");
+    recursos.raton = LoadTexture("imagenesjuego/raton.png");
+    recursos.perro = LoadTexture("imagenesjuego/perro.png");
+    recursos.pavo = LoadTexture("imagenesjuego/pavo.png");
+    recursos.pato = LoadTexture("imagenesjuego/pato.png");
+    recursos.oveja = LoadTexture("imagenesjuego/oveja.png");
+    recursos.halcon = LoadTexture("imagenesjuego/halcon.png");
+    recursos.gato = LoadTexture("imagenesjuego/gato.png");
+    recursos.ganso = LoadTexture("imagenesjuego/ganso.png");
+    recursos.ganina = LoadTexture("imagenesjuego/ganina.png");
+    recursos.gallo = LoadTexture("imagenesjuego/gallo.png");
+    recursos.conejo = LoadTexture("imagenesjuego/conejo.png");
+    recursos.cerdo = LoadTexture("imagenesjuego/cerdo.png");
+    recursos.cabra = LoadTexture("imagenesjuego/cabra.png");
+    recursos.burro = LoadTexture("imagenesjuego/burro.png");
+
+    /* ANIMALES CORRECTOS DEL BOSQUE */
+    recursos.zorrorojo = LoadTexture("imagenesjuego/zorrorojo.png");
+    recursos.urogallo = LoadTexture("imagenesjuego/urogallo.png");
+    recursos.tejon = LoadTexture("imagenesjuego/tejon.png");
+    recursos.pajcarpintero = LoadTexture("imagenesjuego/pajcarpintero.png");
+    recursos.osopardo = LoadTexture("imagenesjuego/osopardo.png");
+    recursos.lobogris = LoadTexture("imagenesjuego/lobogris.png");
+    recursos.lironcareto = LoadTexture("imagenesjuego/lironcareto.png");
+    recursos.linceboreal = LoadTexture("imagenesjuego/linceboreal.png");
+    recursos.jabali = LoadTexture("imagenesjuego/jabali.png");
+    recursos.cabramontes = LoadTexture("imagenesjuego/cabramontes.png");
+    recursos.buho = LoadTexture("imagenesjuego/buho.png");
+    recursos.bambi = LoadTexture("imagenesjuego/bambi.png");
+    recursos.azorcomun = LoadTexture("imagenesjuego/azorcomun.png");
+    recursos.ardilla = LoadTexture("imagenesjuego/ardilla.png");
+    recursos.alce = LoadTexture("imagenesjuego/alce.png");
+    recursos.aguilaimperial = LoadTexture("imagenesjuego/aguilaimperial.png");
 
     SetTextureFilter(recursos.portada, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.fondoMenu, TEXTURE_FILTER_BILINEAR);   /* escalado suave */
    //ECOSISTEMAS
     SetTextureFilter(recursos.sabana, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.mar, TEXTURE_FILTER_BILINEAR);
-    SetTextureFilter(recursos.antartida, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.granja, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.bosque, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.desierto, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.selva, TEXTURE_FILTER_BILINEAR);
@@ -252,7 +135,70 @@ int main(void)
     SetTextureFilter(recursos.impala, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.avestruz, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.ave_sec, TEXTURE_FILTER_BILINEAR);
+    //ANIMALES DEL MAR
+        // ANIMALES CORRECTOS DEL MAR
+    SetTextureFilter(recursos.cangrejo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.cocodrilo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.delfin, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.estrellamar, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.foca, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.medusa, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.morsa, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.pulpo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.seahorse, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.tortuga, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.tiburon, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.ballena, TEXTURE_FILTER_BILINEAR);
 
+    // ANIMALES INCORRECTOS EXCLUSIVOS DEL MAR
+    SetTextureFilter(recursos.caiman, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.axolotl, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.capibara, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.nutria, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.castor, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.rana, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.pirana, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.pezgato, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.delfinrosa, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.ormitorrinco, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.pezdisco, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.pezbetta, TEXTURE_FILTER_BILINEAR);
+
+    // ANIMALES CORRECTOS DE LA GRANJA
+    SetTextureFilter(recursos.vaca, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.spirit, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.raton, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.perro, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.pavo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.pato, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.oveja, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.halcon, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.gato, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.ganso, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.ganina, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.gallo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.conejo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.cerdo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.cabra, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.burro, TEXTURE_FILTER_BILINEAR);
+
+    /* ANIMALES CORRECTOS DEL BOSQUE */
+    SetTextureFilter(recursos.zorrorojo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.urogallo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.tejon, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.pajcarpintero, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.osopardo, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.lobogris, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.lironcareto, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.linceboreal, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.jabali, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.cabramontes, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.buho, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.bambi, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.azorcomun, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.ardilla, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.alce, TEXTURE_FILTER_BILINEAR);
+    SetTextureFilter(recursos.aguilaimperial, TEXTURE_FILTER_BILINEAR);
 
     Juego juego = { 0 };
     juego.pantalla = PANTALLA_PRESENTACION;
@@ -307,167 +253,79 @@ int main(void)
             case PANTALLA_MENU:
                 dibujarMenu(&juego, &recursos);
                 break;
-            case PANTALLA_JUEGO: 
             
-            {
+case PANTALLA_JUEGO:
+{
+    /* Obtener el ecosistema actual del orden aleatorio */
+    Habitat habitatActual =
+        (Habitat)juego.ordenEcosistemas[juego.ecosistemaActual];
 
-    Habitat habitatActual = obtenerHabitat(
-        juego.dificultad,
-        juego.ecosistema
-    );
-
-    if (habitatActual == HABITAT_SABANA && !juego.rondaPreparada) {
+    /* Preparar los animales si todavía no se ha hecho */
+    if (!juego.rondaPreparada) {
         prepararRonda(&juego);
     }
 
-if (juego.modo == MODO_ECOSISTEMAS && (juego.dificultad == 0 || juego.dificultad == 1 || juego.dificultad == 2))
-  {
+    /* Seleccionar el fondo correspondiente */
+    Texture2D imagen;
 
-        Texture2D imagen;
+    switch (habitatActual)
+    {
+        case HABITAT_SABANA:
+            imagen = recursos.sabana;
+            break;
 
-      if (juego.dificultad == 0) 
-      {
+        case HABITAT_MAR:
+            imagen = recursos.mar;
+            break;
 
-            switch (juego.ecosistema) 
-            {
-                case 0:
-                    imagen = recursos.sabana;
-                    break;
+        case HABITAT_GRANJA:
+            imagen = recursos.granja;
+            break;
 
-                case 1:
-                    imagen = recursos.mar;
-                    break;
+        case HABITAT_BOSQUE:
+            imagen = recursos.bosque;
+            break;
 
-                case 2:
-                    imagen = recursos.antartida;
-                    break;
+        case HABITAT_DESIERTO:
+            imagen = recursos.desierto;
+            break;
 
-                default:
-                    imagen = recursos.sabana;
-                    break;
-            }
+        case HABITAT_SELVA:
+            imagen = recursos.selva;
+            break;
 
-        }
-        else 
-        if (juego.dificultad == 1) 
-        {
+        case HABITAT_CANION:
+            imagen = recursos.canion;
+            break;
 
-            switch (juego.ecosistema) 
-            {
-                case 0:
-                    imagen = recursos.bosque;
-                    break;
+        default:
+            imagen = recursos.sabana;
+            break;
+    }
 
-                case 1:
-                    imagen = recursos.desierto;
-                    break;
+    /* Dibujar el fondo */
+    if (imagen.id != 0)
+    {
+        Rectangle origen = {
+            0, 0,
+            (float)imagen.width,
+            (float)imagen.height
+        };
 
-                case 2:
-                    imagen = recursos.selva;
-                    break;
+        Rectangle destino = { 0, 0, ANCHO, ALTO };
 
-                default:
-                    imagen = recursos.bosque;
-                    break;
-            }
-
-        }
-        else 
-        if (juego.dificultad == 2) 
-        {
-
-        switch (juego.ecosistema) 
-        {
-            case 0:
-                imagen = recursos.sabana;
-                break;
-
-            case 1:
-                imagen = recursos.selva;
-                break;
-
-            case 2:
-                imagen = recursos.canion;
-                break;
-
-            default:
-                imagen = recursos.sabana;
-                break;
-        }
-}
-
-        if (imagen.id != 0) {
-            Rectangle origen = {
-                0, 0,
-                (float)imagen.width,
-                (float)imagen.height
-            };
-
-            Rectangle destino = { 0, 0, ANCHO, ALTO };
-
-    DrawTexturePro(
-        imagen,
-        origen,
-        destino,
-        (Vector2){ 0, 0 },
-        0.0f,
-        WHITE
-    );
-
-
-
-    // AQUI VAN LOS ANIMALES
-}
-
-   // ANIMALES CORRECTOS DE LA SABANA
-
-if (habitatActual == HABITAT_SABANA && juego.rondaPreparada) {
-
-    // Posiciones disponibles para los cuatro animales
-    int posicionesX[4] = { 340, 490, 640, 790 };
-
-    for (int i = 0; i < juego.cantidadAnimales; i++) {
-
-        // Obtener la textura del animal seleccionado
-        Texture2D animal = obtenerTexturaAnimal(
-            juego.animalesRonda[i],
-            &recursos
+        DrawTexturePro(
+            imagen,
+            origen,
+            destino,
+            (Vector2){ 0, 0 },
+            0.0f,
+            WHITE
         );
-
-        if (animal.id != 0) {
-
-            Rectangle origen = {
-                0, 0,
-                (float)animal.width,
-                (float)animal.height
-            };
-
-            Rectangle destino = {
-                posicionesX[i],
-                590,
-                100,
-                100
-            };
-
-            DrawTexturePro(
-                animal,
-                origen,
-                destino,
-                (Vector2){ 0, 0 },
-                0.0f,
-                WHITE
-            );
-        }
-    }
-}
-   
-    }
-    else {
-        DrawText("JUEGO (Backspace para volver al menu)",
-                 20, 20, 40, DARKGRAY);
     }
 
-  
+    /* Dibujar los animales */
+    dibujarAnimalesRonda(&juego, &recursos);
 
     if (IsKeyPressed(KEY_BACKSPACE)) {
         juego.pantalla = PANTALLA_MENU;
@@ -475,6 +333,7 @@ if (habitatActual == HABITAT_SABANA && juego.rondaPreparada) {
 
     break;
 }
+
             case PANTALLA_FIN:
                 DrawText("FIN", 20, 20, 40, DARKGRAY);
                 break;
@@ -485,13 +344,15 @@ if (habitatActual == HABITAT_SABANA && juego.rondaPreparada) {
 
     UnloadTexture(recursos.portada);
     UnloadTexture(recursos.fondoMenu);
+    //ECOSISTEMAS
     UnloadTexture(recursos.sabana);
     UnloadTexture(recursos.mar);
-    UnloadTexture(recursos.antartida);
+    UnloadTexture(recursos.granja);
     UnloadTexture(recursos.bosque);
     UnloadTexture(recursos.desierto);
     UnloadTexture(recursos.selva);
     UnloadTexture(recursos.canion);
+    //ANIMALES DE LA SABANA
     UnloadTexture(recursos.leon);
     UnloadTexture(recursos.elefante);
     UnloadTexture(recursos.hipopotamo);
@@ -508,7 +369,70 @@ if (habitatActual == HABITAT_SABANA && juego.rondaPreparada) {
     UnloadTexture(recursos.impala);
     UnloadTexture(recursos.avestruz);
     UnloadTexture(recursos.ave_sec);
-   
+   //ANIMALES DEL MAR
+       // ANIMALES CORRECTOS DEL MAR
+    UnloadTexture(recursos.cangrejo);
+    UnloadTexture(recursos.cocodrilo);
+    UnloadTexture(recursos.delfin);
+    UnloadTexture(recursos.estrellamar);
+    UnloadTexture(recursos.foca);
+    UnloadTexture(recursos.medusa);
+    UnloadTexture(recursos.morsa);
+    UnloadTexture(recursos.pulpo);
+    UnloadTexture(recursos.seahorse);
+    UnloadTexture(recursos.tortuga);
+    UnloadTexture(recursos.tiburon);
+    UnloadTexture(recursos.ballena);
+
+    // ANIMALES INCORRECTOS EXCLUSIVOS DEL MAR
+    UnloadTexture(recursos.caiman);
+    UnloadTexture(recursos.axolotl);
+    UnloadTexture(recursos.capibara);
+    UnloadTexture(recursos.nutria);
+    UnloadTexture(recursos.castor);
+    UnloadTexture(recursos.rana);
+    UnloadTexture(recursos.pirana);
+    UnloadTexture(recursos.pezgato);
+    UnloadTexture(recursos.delfinrosa);
+    UnloadTexture(recursos.ormitorrinco);
+    UnloadTexture(recursos.pezdisco);
+    UnloadTexture(recursos.pezbetta);
+
+    // ANIMALES CORRECTOS DE LA GRANJA
+    UnloadTexture(recursos.vaca);
+    UnloadTexture(recursos.spirit);
+    UnloadTexture(recursos.raton);
+    UnloadTexture(recursos.perro);
+    UnloadTexture(recursos.pavo);
+    UnloadTexture(recursos.pato);
+    UnloadTexture(recursos.oveja);
+    UnloadTexture(recursos.halcon);
+    UnloadTexture(recursos.gato);
+    UnloadTexture(recursos.ganso);
+    UnloadTexture(recursos.ganina);
+    UnloadTexture(recursos.gallo);
+    UnloadTexture(recursos.conejo);
+    UnloadTexture(recursos.cerdo);
+    UnloadTexture(recursos.cabra);
+    UnloadTexture(recursos.burro);
+
+    /* ANIMALES CORRECTOS DEL BOSQUE */
+    UnloadTexture(recursos.zorrorojo);
+    UnloadTexture(recursos.urogallo);
+    UnloadTexture(recursos.tejon);
+    UnloadTexture(recursos.pajcarpintero);
+    UnloadTexture(recursos.osopardo);
+    UnloadTexture(recursos.lobogris);
+    UnloadTexture(recursos.lironcareto);
+    UnloadTexture(recursos.linceboreal);
+    UnloadTexture(recursos.jabali);
+    UnloadTexture(recursos.cabramontes);
+    UnloadTexture(recursos.buho);
+    UnloadTexture(recursos.bambi);
+    UnloadTexture(recursos.azorcomun);
+    UnloadTexture(recursos.ardilla);
+    UnloadTexture(recursos.alce);
+    UnloadTexture(recursos.aguilaimperial);
     CloseWindow();
     return 0;
 }

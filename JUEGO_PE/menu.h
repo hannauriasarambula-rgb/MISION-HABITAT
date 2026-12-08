@@ -10,6 +10,7 @@ DIFICULTAD*/
 
 #include "datosjuego.h"
 #include "interfazlibreria.h"   /* de aqui viene boton() */
+#include "animales.h"
 
 /* Texto centrado horizontalmente con sombra, para que se lea sobre el fondo */
 void textoCentrado(const char *texto, int y, int tamano, Color color)
@@ -28,59 +29,38 @@ void dibujarFondo(Texture2D fondo)
 }
 
 /* Pantalla principal: primero se elige el modo, luego la dificultad. */
+
+/* Pantalla principal: iniciar el juego */
 void dibujarMenu(Juego *juego, const Recursos *recursos)
 {
-    const char *nombresDificultad[3] = { "Facil", "Intermedio", "Dificil" };
-    const float yBotones = 310;   /* donde empieza la columna de botones */
+    const float yBoton = 340;
 
-    /* fondo (si la imagen no cargo, un color liso de respaldo) */
+    /* Dibujar fondo */
     if (recursos->fondoMenu.id != 0) {
         dibujarFondo(recursos->fondoMenu);
-        DrawRectangle(0, 0, ANCHO, ALTO, Fade(BLACK, 0.35f));   /* oscurece para dar contraste */
+        DrawRectangle(0, 0, ANCHO, ALTO, Fade(BLACK, 0.35f));
     } else {
         DrawRectangle(0, 0, ANCHO, ALTO, DARKGREEN);
     }
-    
-    if (!juego->eligiendoDificultad) {
-        /* Paso 1: elegir modo */
-        textoCentrado("Elige un modo", 250, 30, WHITE);
 
-        if (boton((Rectangle){ ANCHO / 2 - 150, yBotones, 300, 70 }, "Ecosistemas")) {
-            juego->modo = MODO_ECOSISTEMAS;
-            juego->eligiendoDificultad = true;
-        }
-        else if (boton((Rectangle){ ANCHO / 2 - 150, yBotones + 100, 300, 70 }, "Contrarreloj")) {
-            juego->modo = MODO_CONTRARRELOJ;
-            juego->eligiendoDificultad = true;
-        }
-    }
-    else {
-        /* Paso 2: elegir dificultad */
-        textoCentrado("Elige la dificultad", 250, 30, WHITE);
+    /* Titulo */
+    textoCentrado("MISION HABITAT", 230, 55, WHITE);
 
-        for (int i = 0; i < 3; i++) {
-            if (boton((Rectangle){ ANCHO / 2 - 150, yBotones + i * 100, 300, 70 }, nombresDificultad[i])) 
-            {
-                juego->dificultad = i;
+    /* Unico boton */
+   if (boton(
+    (Rectangle){ ANCHO / 2 - 150, yBoton, 300, 75 },
+    "INICIAR JUEGO"
+)) {
+    prepararOrdenEcosistemas(juego);
 
-                if (juego->modo == MODO_ECOSISTEMAS) 
-                {
-                    if (i == 0 || i == 1 || i == 2) 
-                    {
-                        juego->ecosistema = GetRandomValue(0, 2);
-                    }
-                }
+    juego->tiempoRestante = 120.0f;
+    juego->partidaTerminada = false;
+    juego->rondaPreparada = false;
 
-                juego->rondaPreparada = false;
-                juego->eligiendoDificultad = false;
-                juego->pantalla = PANTALLA_JUEGO;
-                return;
-                }
-        }
-        if (boton((Rectangle){ ANCHO / 2 - 100, 630, 200, 50 }, "Volver")) {
-            juego->eligiendoDificultad = false;
-        }
-    }
+    juego->pantalla = PANTALLA_JUEGO;
+    return;
 }
+}
+
 
 #endif
