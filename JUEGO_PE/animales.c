@@ -3,6 +3,7 @@
 // HANNA KAMYLAH URIAS ARAMBULA
 // MARLA VEGA SOLORIO
 #include "animales.h"
+#include "datosjuego.h"
 
 // BANCO GENERAL DE ANIMALES
 
@@ -219,41 +220,6 @@ int seleccionarAnimalesCorrectos(Habitat habitat, int seleccionados[])
 int seleccionarAnimalesIncorrectos(Habitat habitat, int seleccionados[])
 {
     int cantidad = 0;
-
-    /*
-    for (int i = 0; i < TOTAL_ANIMALES; i++)
-    {
-
-        if (habitat == HABITAT_MAR)
-        {
-
-            if (bancoAnimales[i].exclusivoMar &&
-                !bancoAnimales[i].correctoEnHabitat)
-            {
-
-                seleccionados[cantidad] = bancoAnimales[i].id;
-                cantidad++;
-            }
-        }
-        else
-        {
-
-            bool correctoEnEsteHabitat =
-                bancoAnimales[i].habitat == habitat ||
-                (bancoAnimales[i].tieneHabitatSecundario &&
-                 bancoAnimales[i].habitatSecundario == habitat);
-
-            if (!bancoAnimales[i].exclusivoMar &&
-                !correctoEnEsteHabitat)
-            {
-
-                seleccionados[cantidad] = bancoAnimales[i].id;
-                cantidad++;
-            }
-        }
-    }
-
-    */
 
     for (int i = 0; i < TOTAL_ANIMALES; i++)
     {
@@ -784,48 +750,6 @@ Texture2D obtenerTexturaAnimal(int id, const Recursos *recursos)
 
 // DIBUJAR LOS CUATRO ANIMALES CORRECTOS
 
-
-/*
-void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos)
-{
-    if (!juego->rondaPreparada)
-    {
-        return;
-    }
-
-    for (int i = 0; i < juego->cantidadAnimales && i < 10; i++)
-    {
-
-        Texture2D animal = obtenerTexturaAnimal(
-            juego->animalesRonda[i],
-            recursos);
-
-        if (animal.id != 0)
-        {
-
-            Rectangle origen = {
-                0, 0,
-                (float)animal.width,
-                (float)animal.height};
-
-            Rectangle destino = {
-                juego->posicionesAnimales[i].posicion.x,
-                juego->posicionesAnimales[i].posicion.y,
-                100,
-                100};
-
-            DrawTexturePro(
-                animal,
-                origen,
-                destino,
-                (Vector2){0, 0},
-                0.0f,
-                WHITE);
-        }
-    }
-}
-*/
-
 void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos)
 {
     if (!juego->rondaPreparada)
@@ -875,126 +799,6 @@ void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos)
         }
     }
 }
-
-/*
-void actualizarDragAndDrop(Juego *juego, const Recursos *recursos)
-{
-    if (!juego->rondaPreparada)
-    {
-        return;
-    }
-
-    // Inicializar las posiciones una sola vez
-    if (!juego->posicionesInicializadas)
-    {
-
-        int posicionesX[5] = {90, 340, 590, 840, 1090};
-        int posicionesY[2] = {580, 700};
-
-        for (int i = 0; i < juego->cantidadAnimales; i++)
-        {
-
-            int columna = i % 5;
-            int fila = i / 5;
-
-            juego->posicionesAnimales[i].posicion =
-                (Vector2){posicionesX[columna], posicionesY[fila]};
-
-            juego->posicionesAnimales[i].posicionInicial =
-                juego->posicionesAnimales[i].posicion;
-
-            juego->posicionesAnimales[i].colocado = false;
-        }
-
-        juego->animalArrastrado = -1;
-        juego->posicionesInicializadas = true;
-    }
-
-    Vector2 mouse = GetMousePosition();
-
-    // Detectar si seleccionamos un animal
-    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-    {
-
-        for (int i = juego->cantidadAnimales - 1; i >= 0; i--)
-        {
-
-            Rectangle animal = {
-                juego->posicionesAnimales[i].posicion.x,
-                juego->posicionesAnimales[i].posicion.y,
-                100,
-                100};
-
-            if (CheckCollisionPointRec(mouse, animal))
-            {
-                if (juego->posicionesAnimales[i].colocado)
-                {
-                    juego->posicionesAnimales[i].colocado =false;
-                    juego->cantidadColocados--;
-
-                    //REINICIAR PROGRESO PARA PERMITIR CORREGIR
-                    juego->rondaevaluada=false;
-                    juego->animalcorrectocolocado=0;
-                }
-
-                juego->animalArrastrado = i;
-                break;
-            }
-        }
-    }
-
-    // Mover el animal mientras mantenemos presionado
-    if (juego->animalArrastrado != -1)
-    {
-
-        int i = juego->animalArrastrado;
-
-        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
-        {
-            juego->posicionesAnimales[i].posicion =
-                (Vector2){mouse.x - 50, mouse.y - 50};
-        }
-
-        // Comprobar dónde soltamos el animal
-        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
-        {
-            /*Rectangle ecosistema = {
-                0, 0, ANCHO, ALTO};*/
-/*
-Rectangle ecosistema = {0,0,ANCHO, 480};
-
-            if (CheckCollisionPointRec(mouse, ecosistema) && juego->cantidadColocados < juego->limiteColocados)
-            {
-
-                juego->posicionesAnimales[i].colocado = true;
-                juego->cantidadColocados++;
-
-                if (juego->cantidadColocados == juego->limiteColocados)
-                {
-                    juego->animalcorrectocolocado = 0;
-                    for (int j = 0; j < juego->cantidadAnimales; j++)
-                    {
-                        if (juego->posicionesAnimales[j].colocado && juego->animalesCorrectos[j])
-                        {
-                            juego->animalcorrectocolocado++;
-                        }
-                    }
-                    juego->rondaevaluada = true;
-                }
-            }
-            else
-            {
-
-                juego->posicionesAnimales[i].posicion = juego->posicionesAnimales[i].posicionInicial;
-
-                juego->posicionesAnimales[i].colocado = false;
-            }
-
-            juego->animalArrastrado = -1;
-        }
-    }
-}
-*/
 
 void actualizarDragAndDrop(Juego *juego, const Recursos *recursos)
 {
@@ -1062,6 +866,7 @@ void actualizarDragAndDrop(Juego *juego, const Recursos *recursos)
             if (CheckCollisionPointRec(mouse, animal))
             {
                 juego->animalArrastrado = i;
+                PlaySound(juego->sonidos.sonidoselec);
                 break;
             }
         }

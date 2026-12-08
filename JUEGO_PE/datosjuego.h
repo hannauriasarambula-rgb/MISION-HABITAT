@@ -26,13 +26,25 @@ typedef enum {
     PANTALLA_PRESENTACION,
     PANTALLA_MENU,
     PANTALLA_JUEGO,
-    PANTALLA_FIN
+    PANTALLA_GAMEOVER,
+    PANTALLA_VICTORIA
 } Pantalla;
 
 typedef enum {
     MODO_ECOSISTEMAS,
     MODO_CONTRARRELOJ
 } Modo;
+
+typedef struct {
+    Sound sonidoselec;
+    Sound sonidoacierto;
+    Sound sonidovictoria;
+    Sound sonidogameoover;
+    Sound sonidointro1;
+    Sound sonidointro2;
+
+    Music musicafondo;
+} sTsonidojuego;
 
 typedef enum {
     //ANIMALES DE LA SABANA
@@ -214,6 +226,8 @@ typedef struct {
     int animalcorrectocolocado;
     bool rondaevaluada;
 
+    sTsonidojuego sonidos;
+
 } Juego;
 
 
@@ -358,6 +372,10 @@ typedef struct {
     Texture2D ardillonroca;
     Texture2D aguilareal;
     Texture2D aguilacalva;
+
+    /*PANTALLAS FINALES*/
+    Texture2D pantallaGO;
+    Texture2D pantallaVIC;
 } Recursos;
 
 #endif

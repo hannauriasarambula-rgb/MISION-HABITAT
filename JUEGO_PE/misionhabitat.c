@@ -11,13 +11,16 @@
 int main(void)
 {
     InitWindow(ANCHO, ALTO, "Mision Habitat");
+    InitAudioDevice();
     SetTargetFPS(60);
     SetRandomSeed((unsigned int)time(NULL));
 
-    /* las texturas se cargan DESPUES de InitWindow y una sola vez */
+    /* PANTALLAS*/
     Recursos recursos = {0};
     recursos.portada = LoadTexture("imagenesjuego/mision_habitat.png");
     recursos.fondoMenu = LoadTexture("imagenesjuego/fondo_menu.png");
+    recursos.pantallaGO = LoadTexture("imagenesjuego/game-over.png");
+    recursos.pantallaVIC = LoadTexture("imagenesjuego/victoria.png");
     // ECOSISTEMAS
     recursos.sabana = LoadTexture("imagenesjuego/sabana_convertida.png");
     recursos.mar = LoadTexture("imagenesjuego/mar.png");
@@ -155,7 +158,6 @@ int main(void)
     recursos.ardillonroca = LoadTexture("imagenesjuego/ardillonroca.png");
     recursos.aguilareal = LoadTexture("imagenesjuego/aguilareal.png");
     recursos.aguilacalva = LoadTexture("imagenesjuego/aguilacalva.png");
-
 
     SetTextureFilter(recursos.portada, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.fondoMenu, TEXTURE_FILTER_BILINEAR); /* escalado suave */
@@ -298,26 +300,41 @@ int main(void)
     SetTextureFilter(recursos.aguilacalva, TEXTURE_FILTER_BILINEAR);
 
     Juego juego = {0};
+
+    // SONIDOS
+    juego.sonidos.sonidoselec = LoadSound("musicajuego/sonidoselecanimal.wav");
+    juego.sonidos.sonidoacierto = LoadSound("musicajuego/sonidonivel.wav");
+    juego.sonidos.sonidointro1 = LoadSound("musicajuego/leonintro1.wav");
+    juego.sonidos.sonidointro2 = LoadSound("musicajuego/leonintro.wav");
+    juego.sonidos.sonidogameoover = LoadSound("musicajuego/gameover.wav");
+    juego.sonidos.sonidovictoria = LoadSound("musicajuego/sonidovictoria.wav");
+    juego.sonidos.musicafondo = LoadMusicStream("musicajuego/musicamisionhabitat.mp3");
+    SetMusicVolume(juego.sonidos.musicafondo,0.3f);
+    SetSoundVolume(juego.sonidos.sonidoacierto, 1.0f);
+    SetSoundVolume(juego.sonidos.sonidoselec, 0.8f);
+
+
     juego.pantalla = PANTALLA_PRESENTACION;
+    PlaySound(juego.sonidos.sonidointro2);
+    PlaySound(juego.sonidos.sonidointro1);
 
     double tiempoInicio = GetTime();
 
     while (!WindowShouldClose())
     {
-
-        /* ----- actualizar ----- */
-        /* (por ahora vacio) */
-
         // WE LOVE JOSEPH DADA <3
         if (juego.pantalla == PANTALLA_PRESENTACION)
         {
+
             if (GetTime() - tiempoInicio >= 3.0)
             {
                 juego.pantalla = PANTALLA_MENU;
+                PlayMusicStream(juego.sonidos.musicafondo);
             }
         }
 
-        /* ----- dibujar ----- */
+        UpdateMusicStream(juego.sonidos.musicafondo);
+
         BeginDrawing();
         ClearBackground(RAYWHITE);
 
@@ -363,6 +380,19 @@ int main(void)
             }
 
             actualizarDragAndDrop(&juego, &recursos);
+
+            // TEMPORIZADOR DE LA PARTIDA
+            if (juego.tiempoRestante > 0)
+            {
+                juego.tiempoRestante -= GetFrameTime();
+                if (juego.tiempoRestante <= 0)
+                {
+                    juego.tiempoRestante = 0;
+                    juego.partidaTerminada = true;
+                    juego.pantalla = PANTALLA_GAMEOVER;
+                    PlaySound(juego.sonidos.sonidogameoover);
+                }
+            }
 
             /* Seleccionar el fondo correspondiente */
             Texture2D imagen;
@@ -436,7 +466,7 @@ int main(void)
             for (int i = 0; i < segmentos; i++)
             {
                 Rectangle rectangulo = {inicio_x + i * (ancho_seg + espacio), y, ancho_seg, 20};
-                Color color = DARKGRAY;
+                Color color = DARKGREEN;
                 if (juego.rondaevaluada && i < juego.animalcorrectocolocado)
                 {
                     color = GREEN;
@@ -445,11 +475,40 @@ int main(void)
                 DrawRectangleLinesEx(rectangulo, 2, WHITE);
             }
 
+            // TEMPORIZADOR EN LA ESQUINA
+            int tiempo = (int)(juego.tiempoRestante + 0.999f);
+
+            int min = tiempo / 60;
+            int seg = tiempo % 60;
+            const char *texto_tiempo = TextFormat("%02d:%02d", min, seg);
+
+            // Colores del temporizador
+            Color colortemp = BLUE;
+            if (juego.tiempoRestante <= 20)
+            {
+                colortemp = RED;
+            }
+            else
+            {
+                if (juego.tiempoRestante <= 45)
+                {
+                    colortemp = ORANGE;
+                }
+            }
+
+            // FONDO CON SOMBRA, BORDE Y TEXTO DEL TIEMPO
+            DrawRectangleRounded((Rectangle){ANCHO - 190, 23, 160, 55}, 0.3f, 10, Fade(BLACK, 0.65f));
+            DrawRectangleRoundedLines((Rectangle){ANCHO - 190, 23, 160, 55}, 0.3f, 10, colortemp);
+            int ancho_texto = MeasureText(texto_tiempo, 36);
+            DrawText(texto_tiempo, ANCHO - 190 + (160 - ancho_texto) / 2, 31, 36, colortemp);
+
             // AVANCE AUTOMATICO DE LA BARRA DE PROGRESO
             if (juego.rondaevaluada && juego.animalcorrectocolocado == juego.limiteColocados)
             {
                 if (juego.ecosistemaActual < 6)
                 {
+                    PlaySound(juego.sonidos.sonidoacierto);
+
                     juego.ecosistemaActual++;
                     juego.rondaPreparada = false;
                     juego.posicionesInicializadas = false;
@@ -459,7 +518,8 @@ int main(void)
                 else
                 {
                     juego.partidaTerminada = true;
-                    juego.pantalla = PANTALLA_FIN;
+                    juego.pantalla = PANTALLA_VICTORIA;
+                    PlaySound(juego.sonidos.sonidovictoria);
                 }
             }
 
@@ -471,8 +531,14 @@ int main(void)
             break;
         }
 
-        case PANTALLA_FIN:
-            DrawText("FIN", 20, 20, 40, DARKGRAY);
+        case PANTALLA_GAMEOVER:
+            DrawTexturePro(recursos.pantallaGO, (Rectangle){0, 0, recursos.pantallaGO.width, recursos.pantallaGO.height},
+                           (Rectangle){0, 0, ANCHO, ALTO}, (Vector2){0, 0}, 0.0f, WHITE);
+            break;
+
+        case PANTALLA_VICTORIA:
+            DrawTexturePro(recursos.pantallaVIC, (Rectangle){0, 0, recursos.pantallaVIC.width, recursos.pantallaVIC.height},
+                           (Rectangle){0, 0, ANCHO, ALTO}, (Vector2){0, 0}, 0.0f, WHITE);
             break;
         }
 
@@ -618,6 +684,11 @@ int main(void)
     UnloadTexture(recursos.ardillonroca);
     UnloadTexture(recursos.aguilareal);
     UnloadTexture(recursos.aguilacalva);
+
+   // UnloadSound(.musicafondo);
+
+    UnloadTexture(recursos.pantallaGO);
+    UnloadTexture(recursos.pantallaVIC);
     CloseWindow();
     return 0;
 }
