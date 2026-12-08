@@ -210,6 +210,10 @@ typedef struct {
     int cantidadColocados;
     int limiteColocados;
 
+    // Para barra de progreso
+    int animalcorrectocolocado;
+    bool rondaevaluada;
+
 } Juego;
 
 
@@ -350,7 +354,7 @@ typedef struct {
     Texture2D monstruogilas;
     Texture2D cuervo;
     Texture2D cacomixtle;
-    Texture2D borrendo;
+    Texture2D berrendo;
     Texture2D ardillonroca;
     Texture2D aguilareal;
     Texture2D aguilacalva;
