@@ -361,6 +361,8 @@ case PANTALLA_JUEGO:
         prepararRonda(&juego);
     }
 
+    actualizarDragAndDrop(&juego, &recursos);
+
     /* Seleccionar el fondo correspondiente */
     Texture2D imagen;
 

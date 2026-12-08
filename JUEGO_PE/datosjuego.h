@@ -171,6 +171,13 @@ typedef struct {
 
 
 typedef struct {
+    Vector2 posicion;
+    Vector2 posicionInicial;
+    bool colocado;
+} PosicionAnimal;
+
+
+typedef struct {
     Pantalla pantalla;
 
     /* Progresion de los siete ecosistemas */
@@ -194,6 +201,14 @@ typedef struct {
     int dificultad;
     bool eligiendoDificultad;
     int ecosistema;
+
+    /* Control del Drag and Drop */
+    PosicionAnimal posicionesAnimales[10];
+    int animalArrastrado;
+    bool posicionesInicializadas;
+
+    int cantidadColocados;
+    int limiteColocados;
 
 } Juego;
 
