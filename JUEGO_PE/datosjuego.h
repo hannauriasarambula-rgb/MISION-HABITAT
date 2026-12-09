@@ -374,6 +374,8 @@ typedef struct {
     Texture2D aguilareal;
     Texture2D aguilacalva;
 
+    Texture2D guardianguia;
+
     /*PANTALLAS FINALES*/
     Texture2D pantallaGO;
     Texture2D pantallaVIC;

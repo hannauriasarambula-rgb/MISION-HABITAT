@@ -159,6 +159,8 @@ int main(void)
     recursos.aguilareal = LoadTexture("imagenesjuego/aguilareal.png");
     recursos.aguilacalva = LoadTexture("imagenesjuego/aguilacalva.png");
 
+    recursos.guardianguia = LoadTexture("imagenesjuego/zooguide.png");
+
     SetTextureFilter(recursos.portada, TEXTURE_FILTER_BILINEAR);
     SetTextureFilter(recursos.fondoMenu, TEXTURE_FILTER_BILINEAR); /* escalado suave */
                                                                    // ECOSISTEMAS
@@ -340,6 +342,7 @@ int main(void)
         BeginDrawing();
         ClearBackground(RAYWHITE);
 
+        // SWITCH PARA DIBUJAR PANTALLAS
         switch (juego.pantalla)
         {
         case PANTALLA_PRESENTACION:
@@ -644,6 +647,7 @@ int main(void)
         } // Cierra el bloque de PANTALLA_JUEGO
 
         case PANTALLA_GAMEOVER:
+        {
 
             DrawTexturePro(
                 recursos.pantallaGO,
@@ -653,9 +657,36 @@ int main(void)
                 0.0f,
                 WHITE);
 
+            Rectangle botonInicio = {490, 430, 300, 65};
+
+            DrawRectangleRounded(botonInicio, 0.25f, 10, GOLD);
+            DrawRectangleRoundedLines(botonInicio, 0.25f, 10, WHITE);
+
+            const char *textoInicio = "VOLVER AL INICIO";
+            int anchoInicio = MeasureText(textoInicio, 25);
+
+            DrawText(
+                textoInicio,
+                botonInicio.x + (botonInicio.width - anchoInicio) / 2,
+                botonInicio.y + 18,
+                25,
+                BLACK);
+
+            if (CheckCollisionPointRec(GetMousePosition(), botonInicio) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+            {
+                juego.pantalla = PANTALLA_MENU;
+                juego.pausado = false;
+                juego.rondaPreparada = false;
+                juego.posicionesInicializadas = false;
+                juego.cantidadColocados = 0;
+                juego.animalArrastrado = -1;
+            }
+
             break;
+        }
 
         case PANTALLA_VICTORIA:
+        {
 
             DrawTexturePro(
                 recursos.pantallaVIC,
@@ -665,16 +696,38 @@ int main(void)
                 0.0f,
                 WHITE);
 
+            Rectangle botonInicio = {490, 430, 300, 65};
+
+            DrawRectangleRounded(botonInicio, 0.25f, 10, GOLD);
+            DrawRectangleRoundedLines(botonInicio, 0.25f, 10, WHITE);
+
+            const char *textoInicio = "VOLVER AL INICIO";
+            int anchoInicio = MeasureText(textoInicio, 25);
+
+            DrawText(
+                textoInicio,
+                botonInicio.x + (botonInicio.width - anchoInicio) / 2,
+                botonInicio.y + 18,
+                25,
+                BLACK);
+
+            if (CheckCollisionPointRec(GetMousePosition(), botonInicio) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+            {
+                juego.pantalla = PANTALLA_MENU;
+                juego.pausado = false;
+                juego.rondaPreparada = false;
+                juego.posicionesInicializadas = false;
+                juego.cantidadColocados = 0;
+                juego.animalArrastrado = -1;
+            }
+
             break;
+        }
         } // Cierra el switch
 
         EndDrawing();
 
     } // Cierra el while
-
-    // ---------------------------------
-    // LIMPIEZA DE RECURSOS
-    // ---------------------------------
 
     UnloadTexture(recursos.portada);
     UnloadTexture(recursos.fondoMenu);
