@@ -207,6 +207,7 @@ typedef struct {
 
     /* Estado de la partida */
     bool partidaTerminada;
+    bool pausado;
 
     /* Campos anteriores: los conservamos temporalmente */
     Modo modo;

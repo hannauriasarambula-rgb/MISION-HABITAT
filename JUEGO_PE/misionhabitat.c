@@ -150,7 +150,7 @@ int main(void)
     /* Animales del cañón */
     recursos.uapiti = LoadTexture("imagenesjuego/uapiti.png");
     recursos.puercoespin = LoadTexture("imagenesjuego/puercoespin.png");
-    recursos.ononegro = LoadTexture("imagenesjuego/ononegro.png");
+    recursos.ononegro = LoadTexture("imagenesjuego/osonegro.png");
     recursos.monstruogilas = LoadTexture("imagenesjuego/monstruogilas.png");
     recursos.cuervo = LoadTexture("imagenesjuego/cuervo.png");
     recursos.cacomixtle = LoadTexture("imagenesjuego/cacomixtle.png");
@@ -309,10 +309,9 @@ int main(void)
     juego.sonidos.sonidogameoover = LoadSound("musicajuego/gameover.wav");
     juego.sonidos.sonidovictoria = LoadSound("musicajuego/sonidovictoria.wav");
     juego.sonidos.musicafondo = LoadMusicStream("musicajuego/musicamisionhabitat.mp3");
-    SetMusicVolume(juego.sonidos.musicafondo,0.3f);
+    SetMusicVolume(juego.sonidos.musicafondo, 0.3f);
     SetSoundVolume(juego.sonidos.sonidoacierto, 1.0f);
     SetSoundVolume(juego.sonidos.sonidoselec, 0.8f);
-
 
     juego.pantalla = PANTALLA_PRESENTACION;
     PlaySound(juego.sonidos.sonidointro2);
@@ -379,10 +378,38 @@ int main(void)
                 prepararRonda(&juego);
             }
 
-            actualizarDragAndDrop(&juego, &recursos);
+            // BOTONES DE PAUSA Y SALIDA
+
+            Rectangle botonPausa = {30, 23, 115, 55};
+            Rectangle botonSalir = {155, 23, 100, 55};
+
+            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+            {
+                Vector2 mouse = GetMousePosition();
+
+                if (CheckCollisionPointRec(mouse, botonPausa))
+                {
+                    juego.pausado = !juego.pausado;
+                }
+                else if (CheckCollisionPointRec(mouse, botonSalir))
+                {
+                    juego.pausado = false;
+                    juego.pantalla = PANTALLA_MENU;
+                    juego.rondaPreparada = false;
+                    juego.posicionesInicializadas = false;
+                    juego.cantidadColocados = 0;
+                    juego.animalArrastrado = -1;
+                }
+            }
+
+            // Actualizar el Drag and Drop únicamente si no está pausado
+            if (!juego.pausado)
+            {
+                actualizarDragAndDrop(&juego, &recursos);
+            }
 
             // TEMPORIZADOR DE LA PARTIDA
-            if (juego.tiempoRestante > 0)
+            if (!juego.pausado && juego.tiempoRestante > 0)
             {
                 juego.tiempoRestante -= GetFrameTime();
                 if (juego.tiempoRestante <= 0)
@@ -451,6 +478,20 @@ int main(void)
                     WHITE);
             }
 
+            // NOMBRE DEL ECOSISTEMA
+            const char *nom_eco = nombre_ecosistema(habitatActual);
+
+            int tamano_titulo = 30;
+            int ancho_titulo = MeasureText(nom_eco, tamano_titulo);
+            int pos_titulo = (ANCHO - ancho_titulo) / 2;
+
+            DrawText(
+                nom_eco,
+                pos_titulo,
+                85,
+                tamano_titulo,
+                BLACK);
+
             /* Dibujar los animales */
             dibujarAnimalesRonda(&juego, &recursos);
 
@@ -503,7 +544,7 @@ int main(void)
             DrawText(texto_tiempo, ANCHO - 190 + (160 - ancho_texto) / 2, 31, 36, colortemp);
 
             // AVANCE AUTOMATICO DE LA BARRA DE PROGRESO
-            if (juego.rondaevaluada && juego.animalcorrectocolocado == juego.limiteColocados)
+            if (!juego.pausado && juego.rondaevaluada && juego.animalcorrectocolocado == juego.limiteColocados)
             {
                 if (juego.ecosistemaActual < 6)
                 {
@@ -523,6 +564,75 @@ int main(void)
                 }
             }
 
+                        // PANTALLA DE PAUSA
+            if (juego.pausado)
+            {
+                DrawRectangle(0, 0, ANCHO, ALTO, Fade(BLACK, 0.65f));
+
+                const char *mensaje = "JUEGO PAUSADO";
+                int anchoMensaje = MeasureText(mensaje, 45);
+
+                DrawText(
+                    mensaje,
+                    (ANCHO - anchoMensaje) / 2,
+                    300,
+                    45,
+                    WHITE
+                );
+            }
+
+            // BOTON PAUSAR / CONTINUAR
+            DrawRectangleRounded(
+                botonPausa,
+                0.25f,
+                10,
+                GOLD
+            );
+
+            DrawRectangleRoundedLines(
+                botonPausa,
+                0.25f,
+                10,
+                WHITE
+            );
+
+            const char *textoPausa = juego.pausado ? "CONTINUAR" : "PAUSAR";
+
+            int anchoPausa = MeasureText(textoPausa, 18);
+
+            DrawText(
+                textoPausa,
+                botonPausa.x + (botonPausa.width - anchoPausa) / 2,
+                botonPausa.y + 18,
+                18,
+                BLACK
+            );
+
+            // BOTON SALIR
+            DrawRectangleRounded(
+                botonSalir,
+                0.25f,
+                10,
+                MAROON
+            );
+
+            DrawRectangleRoundedLines(
+                botonSalir,
+                0.25f,
+                10,
+                WHITE
+            );
+
+            int anchoSalir = MeasureText("SALIR", 18);
+
+            DrawText(
+                "SALIR",
+                botonSalir.x + (botonSalir.width - anchoSalir) / 2,
+                botonSalir.y + 18,
+                18,
+                WHITE
+            );
+            
             if (IsKeyPressed(KEY_BACKSPACE))
             {
                 juego.pantalla = PANTALLA_MENU;
@@ -531,16 +641,79 @@ int main(void)
             break;
         }
 
-        case PANTALLA_GAMEOVER:
-            DrawTexturePro(recursos.pantallaGO, (Rectangle){0, 0, recursos.pantallaGO.width, recursos.pantallaGO.height},
-                           (Rectangle){0, 0, ANCHO, ALTO}, (Vector2){0, 0}, 0.0f, WHITE);
-            break;
+        
+case PANTALLA_GAMEOVER:
+{
+    DrawTexturePro(
+        recursos.pantallaGO,
+        (Rectangle){0, 0, recursos.pantallaGO.width, recursos.pantallaGO.height},
+        (Rectangle){0, 0, ANCHO, ALTO},
+        (Vector2){0, 0},
+        0.0f,
+        WHITE
+    );
 
-        case PANTALLA_VICTORIA:
-            DrawTexturePro(recursos.pantallaVIC, (Rectangle){0, 0, recursos.pantallaVIC.width, recursos.pantallaVIC.height},
-                           (Rectangle){0, 0, ANCHO, ALTO}, (Vector2){0, 0}, 0.0f, WHITE);
-            break;
-        }
+    Rectangle botonInicio = {ANCHO / 2 - 125, 590, 250, 65};
+
+    DrawRectangleRounded(botonInicio, 0.25f, 10, DARKGREEN);
+    DrawRectangleRoundedLines(botonInicio, 0.25f, 10, WHITE);
+
+    int anchoTexto = MeasureText("VOLVER AL INICIO", 22);
+
+    DrawText(
+        "VOLVER AL INICIO",
+        botonInicio.x + (botonInicio.width - anchoTexto) / 2,
+        botonInicio.y + 21,
+        22,
+        WHITE
+    );
+
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+        CheckCollisionPointRec(GetMousePosition(), botonInicio))
+    {
+        juego.pantalla = PANTALLA_MENU;
+        juego.pausado = false;
+    }
+
+    break;
+}
+
+case PANTALLA_VICTORIA:
+{
+    DrawTexturePro(
+        recursos.pantallaVIC,
+        (Rectangle){0, 0, recursos.pantallaVIC.width, recursos.pantallaVIC.height},
+        (Rectangle){0, 0, ANCHO, ALTO},
+        (Vector2){0, 0},
+        0.0f,
+        WHITE
+    );
+
+    Rectangle botonInicio = {ANCHO / 2 - 125, 590, 250, 65};
+
+    DrawRectangleRounded(botonInicio, 0.25f, 10, DARKGREEN);
+    DrawRectangleRoundedLines(botonInicio, 0.25f, 10, WHITE);
+
+    int anchoTexto = MeasureText("VOLVER AL INICIO", 22);
+
+    DrawText(
+        "VOLVER AL INICIO",
+        botonInicio.x + (botonInicio.width - anchoTexto) / 2,
+        botonInicio.y + 21,
+        22,
+        WHITE
+    );
+
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+        CheckCollisionPointRec(GetMousePosition(), botonInicio))
+    {
+        juego.pantalla = PANTALLA_MENU;
+        juego.pausado = false;
+    }
+
+    break;
+}
+
 
         EndDrawing();
     }
@@ -685,10 +858,11 @@ int main(void)
     UnloadTexture(recursos.aguilareal);
     UnloadTexture(recursos.aguilacalva);
 
-   // UnloadSound(.musicafondo);
+    // UnloadSound(.musicafondo);
 
     UnloadTexture(recursos.pantallaGO);
     UnloadTexture(recursos.pantallaVIC);
     CloseWindow();
     return 0;
+}
 }

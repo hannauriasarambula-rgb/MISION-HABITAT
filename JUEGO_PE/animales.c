@@ -994,6 +994,30 @@ const char *nombre_animal(int id)
     }
 }
 
+const char *nombre_ecosistema(Habitat habitat)
+{
+    switch (habitat)
+    {
+    case HABITAT_SABANA:
+        return "SABANA AFRICANA";
+    case HABITAT_MAR:
+        return "OCEANO";
+    case HABITAT_GRANJA:
+        return "GRANJA";
+    case HABITAT_BOSQUE:
+        return "BOSQUE DE CONIFERAS";
+    case HABITAT_DESIERTO:
+        return "DESIERTO NORTEAMERICANO";
+    case HABITAT_SELVA:
+        return "SELVA TROPICAL";
+    case HABITAT_CANION:
+        return "CANON ROCOSO"; 
+
+    default:
+        return "Ecosistema";
+    }
+}
+
 // DIBUJAR LOS CUATRO ANIMALES CORRECTOS
 
 void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos)
@@ -1041,38 +1065,25 @@ void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos)
                 0.0f,
                 WHITE);
 
-            /*
-            const char *nombre = nombre_animal(juego->animalesRonda[i]);
-
-            int anchoTexto = MeasureText(nombre, 16);
-
-            DrawText(nombre, destino.x + (tamano - anchoTexto) / 2,
-                destino.y + tamano + 5, 16, WHITE);
-            */
-
             const char *nombre = nombre_animal(
                 juego->animalesRonda[i]);
 
             int tamano_texto = 16;
             int ancho_texto = MeasureText(nombre, tamano_texto);
 
-            // Reducir el tamaño si el nombre es demasiado ancho
             while (ancho_texto > 130 && tamano_texto > 10)
             {
                 tamano_texto--;
                 ancho_texto = MeasureText(nombre, tamano_texto);
             }
 
-            // Centrar el nombre debajo del animal
             int posicionX = destino.x + (tamano - ancho_texto) / 2;
 
-            // Evitar que salga del lado izquierdo
             if (posicionX < 5)
             {
                 posicionX = 5;
             }
 
-            // Evitar que salga del lado derecho
             if (posicionX + ancho_texto > ANCHO - 5)
             {
                 posicionX = ANCHO - ancho_texto - 5;

@@ -22,8 +22,11 @@ void prepararRonda(Juego *juego);
 // OBTENER TEXTURA
 Texture2D obtenerTexturaAnimal(int id, const Recursos *recursos);
 
-// OBTENER NOMBRES
+// NOMBRES ANIMALES
 const char *nombre_animal(int id);
+
+//NOMBRE ECOSISTEMA
+const char *nombre_ecosistema(Habitat habitat);
 
 // DIBUJAR ANIMALES
 void dibujarAnimalesRonda(const Juego *juego, const Recursos *recursos);
